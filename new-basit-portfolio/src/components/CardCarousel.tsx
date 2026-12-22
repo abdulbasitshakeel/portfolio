@@ -224,19 +224,19 @@ export function CarouselControls({
       <div className="flex min-w-0 flex-1 items-center gap-[12px]">
         <span
           aria-live="polite"
-          className="shrink-0 text-xs font-extrabold tabular-nums text-[#1F1C18]"
+          className="shrink-0 text-xs font-extrabold tabular-nums text-[color:var(--k-1f1c18)]"
         >
-          <span className="text-[#C45A1A]">{String(index + 1).padStart(2, "0")}</span>
-          <span className="text-[#C5B9A4]"> / </span>
+          <span className="text-[color:var(--k-c45a1a)]">{String(index + 1).padStart(2, "0")}</span>
+          <span className="text-[color:var(--k-c5b9a4)]"> / </span>
           <span>{String(Math.max(count, 1)).padStart(2, "0")}</span>
           <span className="sr-only"> {label}</span>
         </span>
         <span
           aria-hidden="true"
-          className="h-[3px] w-full max-w-[160px] overflow-hidden rounded-full bg-[#DED5C5]"
+          className="h-[3px] w-full max-w-[160px] overflow-hidden rounded-full bg-[color:var(--k-ded5c5)]"
         >
           <span
-            className="block h-full rounded-full bg-[#C45A1A] transition-[width] duration-300 ease-out"
+            className="block h-full rounded-full bg-[color:var(--k-c45a1a)] transition-[width] duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
         </span>
@@ -249,7 +249,7 @@ export function CarouselControls({
           disabled={!canPrev}
           aria-controls={controlsId}
           aria-label={`Previous ${label}`}
-          className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#C5B9A4] bg-[#FFFDF8] text-[#1F1C18] shadow-[0_10px_22px_-14px_rgba(31,28,24,0.3)] motion-surface hover:border-[#1F1C18] hover:bg-[#1F1C18] hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#C5B9A4] disabled:hover:bg-[#FFFDF8] disabled:hover:text-[#1F1C18] cursor-pointer"
+          className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] text-[color:var(--k-1f1c18)] shadow-[0_10px_22px_-14px_rgba(31,28,24,0.3)] motion-surface hover:border-[color:var(--k-1f1c18)] hover:bg-[color:var(--kb-1f1c18)] hover:text-[color:var(--kt-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[color:var(--k-c5b9a4)] disabled:hover:bg-[color:var(--k-fffdf8)] disabled:hover:text-[color:var(--k-1f1c18)] cursor-pointer"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         </button>
@@ -259,7 +259,7 @@ export function CarouselControls({
           disabled={!canNext}
           aria-controls={controlsId}
           aria-label={`Next ${label}`}
-          className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#B34D12] text-[#FFFDF8] shadow-[0_12px_24px_-12px_rgba(179,77,18,0.55)] motion-surface hover:bg-[#1F1C18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#B34D12] cursor-pointer"
+          className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[color:var(--k-b34d12)] text-[color:var(--kt-fffdf8)] shadow-[0_12px_24px_-12px_rgba(179,77,18,0.55)] motion-surface hover:bg-[color:var(--kb-1f1c18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[color:var(--k-b34d12)] cursor-pointer"
         >
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>

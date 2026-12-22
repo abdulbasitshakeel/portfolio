@@ -155,7 +155,7 @@ export function SocialIconLinks({ compact = false }: { compact?: boolean }) {
     ? "h-[36px] w-[36px] rounded-[9px]"
     : "h-[42px] w-[42px] rounded-[10px]";
   const iconSize = compact ? "h-4 w-4" : "h-[18px] w-[18px]";
-  const surfaceBg = compact ? "bg-[#FFFDF8]" : "bg-[#F7F3EA]";
+  const surfaceBg = compact ? "bg-[color:var(--k-fffdf8)]" : "bg-[color:var(--k-f7f3ea)]";
 
   return (
     <div className={`flex items-center ${compact ? "gap-[7px]" : "gap-[9px]"}`}>
@@ -168,11 +168,11 @@ export function SocialIconLinks({ compact = false }: { compact?: boolean }) {
           aria-label={label}
           title={title}
           data-cursor={cursor}
-          className={`group flex ${boxSize} items-center justify-center border border-[#DED5C5] ${surfaceBg} text-[#1F1C18] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:border-[#C45A1A] hover:bg-[#C45A1A] hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]`}
+          className={`group flex ${boxSize} items-center justify-center border border-[color:var(--k-ded5c5)] ${surfaceBg} text-[color:var(--k-1f1c18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:border-[color:var(--k-c45a1a)] hover:bg-[color:var(--k-c45a1a)] hover:text-[color:var(--kt-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]`}
         >
           <Icon
             aria-hidden="true"
-            className={`${iconSize} text-[#C45A1A] transition-colors duration-300 group-hover:text-[#FFFDF8]`}
+            className={`${iconSize} text-[color:var(--k-c45a1a)] transition-colors duration-300 group-hover:text-[color:var(--kt-fffdf8)]`}
           />
         </a>
       ))}
@@ -195,7 +195,7 @@ export function SocialHeaderLinks() {
           aria-label={label}
           title={title}
           data-cursor={cursor}
-          className="flex h-[28px] w-[28px] min-[360px]:h-[30px] min-[360px]:w-[30px] sm:h-[34px] sm:w-[34px] shrink-0 items-center justify-center rounded-full bg-[#B34D12] text-[#FFFDF8] motion-surface hover:bg-[#1F1C18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+          className="flex h-[28px] w-[28px] min-[360px]:h-[30px] min-[360px]:w-[30px] sm:h-[34px] sm:w-[34px] shrink-0 items-center justify-center rounded-full bg-[color:var(--k-b34d12)] text-[color:var(--kt-fffdf8)] motion-surface hover:bg-[color:var(--kb-1f1c18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
         >
           <Icon aria-hidden="true" className="h-[14px] w-[14px] sm:h-4 sm:w-4" />
         </a>
@@ -219,23 +219,23 @@ export function SocialRowLinks() {
           aria-label={label}
           title={`${title} · ${handle}`}
           data-cursor={cursor}
-          className="group relative flex items-center justify-between gap-[10px] rounded-[9px] border border-[#DED5C5] bg-[#F7F3EA] px-[11px] py-[7px] text-[#1F1C18] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#C45A1A] hover:bg-[#FFFDF8] hover:shadow-[0_10px_24px_-16px_rgba(196,90,26,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+          className="group relative flex items-center justify-between gap-[10px] rounded-[9px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] px-[11px] py-[7px] text-[color:var(--k-1f1c18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[color:var(--k-c45a1a)] hover:bg-[color:var(--k-fffdf8)] hover:shadow-[0_10px_24px_-16px_rgba(196,90,26,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
         >
           <span
             role="tooltip"
-            className="pointer-events-none opacity-0 translate-y-[4px] group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 ease-out absolute bottom-full left-0 mb-[6px] z-30 max-w-full rounded-[8px] border border-[#C45A1A]/50 bg-[#24211D] px-[10px] py-[5px] text-[11px] font-semibold text-[#FFFDF8] shadow-md whitespace-normal"
+            className="pointer-events-none opacity-0 translate-y-[4px] group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 ease-out absolute bottom-full left-0 mb-[6px] z-30 max-w-full rounded-[8px] border border-[color:var(--k-c45a1a)]/50 bg-[color:var(--kb-24211d)] px-[10px] py-[5px] text-[11px] font-semibold text-[color:var(--kt-fffdf8)] shadow-md whitespace-normal"
           >
             {title} — {handle}
           </span>
           <span className="flex items-center gap-[9px] min-w-0">
-            <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[7px] border border-[#DED5C5] bg-[#FFFDF8] text-[#C45A1A] transition-colors duration-300 group-hover:border-[#C45A1A] group-hover:bg-[#C45A1A] group-hover:text-[#FFFDF8]">
+            <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[7px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] text-[color:var(--k-c45a1a)] transition-colors duration-300 group-hover:border-[color:var(--k-c45a1a)] group-hover:bg-[color:var(--k-c45a1a)] group-hover:text-[color:var(--kt-fffdf8)]">
               <Icon aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
             <span className="min-w-0 flex items-baseline gap-[8px] truncate">
-              <span className="text-[13px] font-bold text-[#1F1C18] group-hover:text-[#C45A1A] transition-colors duration-300">
+              <span className="text-[13px] font-bold text-[color:var(--k-1f1c18)] group-hover:text-[color:var(--k-c45a1a)] transition-colors duration-300">
                 {title}
               </span>
-              <span className="truncate text-[11.5px] font-medium text-[#5B544B]">
+              <span className="truncate text-[11.5px] font-medium text-[color:var(--k-5b544b)]">
                 {handle}
               </span>
             </span>
@@ -243,7 +243,7 @@ export function SocialRowLinks() {
 
           <ArrowUpRight
             aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-[#5B544B] transition-all duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[#C45A1A]"
+            className="h-4 w-4 shrink-0 text-[color:var(--k-5b544b)] transition-all duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[color:var(--k-c45a1a)]"
           />
         </a>
       ))}

@@ -43,23 +43,23 @@ const RADIUS_MAP: Record<ActionRadius, string> = {
 const VARIANT_MAP: Record<ActionVariant, string> = {
   // Primary warm terracotta-amber sliding fill -> dark espresso / cream ink
   primary:
-    "bg-[#B34D12] text-[#FFFDF8] border border-[#B34D12] hover:border-[#F7F3EA]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706] disabled:bg-[#C5B9A4] disabled:border-[#C5B9A4] disabled:text-[#5B544B]",
+    "bg-[color:var(--k-b34d12)] text-[color:var(--kt-fffdf8)] border border-[color:var(--k-b34d12)] hover:border-[color:var(--k-f7f3ea)]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-d97706)] disabled:bg-[color:var(--k-c5b9a4)] disabled:border-[color:var(--k-c5b9a4)] disabled:text-[color:var(--k-5b544b)]",
   // Secondary crisp ivory -> deep espresso slide
   secondary:
-    "bg-[#FFFDF8] text-[#1F1C18] border border-[#C5B9A4] hover:border-[#1F1C18] hover:text-[#F7F3EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:bg-[#EFE8DA] disabled:border-[#DED5C5] disabled:text-[#5B544B]",
+    "bg-[color:var(--k-fffdf8)] text-[color:var(--k-1f1c18)] border border-[color:var(--k-c5b9a4)] hover:border-[color:var(--k-1f1c18)] hover:text-[color:var(--kt-f7f3ea)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:bg-[color:var(--k-efe8da)] disabled:border-[color:var(--k-ded5c5)] disabled:text-[color:var(--k-5b544b)]",
   // Dark espresso -> terracotta amber slide
   dark:
-    "bg-[#24211D] text-[#F7F3EA] border border-[#24211D] hover:border-[#C45A1A] hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:bg-[#5B544B] disabled:border-[#5B544B] disabled:text-[#EFE8DA]",
+    "bg-[color:var(--kb-24211d)] text-[color:var(--kt-f7f3ea)] border border-[color:var(--k-24211d)] hover:border-[color:var(--k-c45a1a)] hover:text-[color:var(--kt-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:bg-[color:var(--k-5b544b)] disabled:border-[color:var(--k-5b544b)] disabled:text-[color:var(--kt-efe8da)]",
   // Ghost inline button
   ghost:
-    "bg-transparent text-[#1F1C18] border border-transparent hover:border-[#DED5C5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:text-[#C5B9A4]",
+    "bg-transparent text-[color:var(--k-1f1c18)] border border-transparent hover:border-[color:var(--k-ded5c5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:text-[color:var(--k-c5b9a4)]",
 };
 
 const FILL_MAP: Record<ActionVariant, string> = {
-  primary: "bg-[#1F1C18]",
-  secondary: "bg-[#24211D]",
-  dark: "bg-[#C45A1A]",
-  ghost: "bg-[#EFE8DA]",
+  primary: "bg-[color:var(--kb-1f1c18)]",
+  secondary: "bg-[color:var(--kb-24211d)]",
+  dark: "bg-[color:var(--k-c45a1a)]",
+  ghost: "bg-[color:var(--k-efe8da)]",
 };
 
 export function ActionButton(props: ActionButtonProps) {

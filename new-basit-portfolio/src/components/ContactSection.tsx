@@ -150,44 +150,44 @@ export function ContactSection() {
   )}`;
 
   const inputBaseClass =
-    "w-full rounded-[9px] border px-[15px] py-[13px] text-sm bg-[#F7F3EA] text-[#1F1C18] placeholder:text-[#5B544B]/80 motion-surface hover:bg-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:bg-[#EFE8DA] disabled:text-[#5B544B] disabled:cursor-not-allowed";
+    "w-full rounded-[9px] border px-[15px] py-[13px] text-sm bg-[color:var(--k-f7f3ea)] text-[color:var(--k-1f1c18)] placeholder:text-[color:var(--k-5b544b)]/80 motion-surface hover:bg-[color:var(--k-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:bg-[color:var(--k-efe8da)] disabled:text-[color:var(--k-5b544b)] disabled:cursor-not-allowed";
 
   return (
     <footer
       id="contact"
       data-section="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-x-hidden w-full lg:min-h-dvh flex flex-col justify-between bg-[#EFE8DA] cream-grid text-[#1F1C18] px-[18px] py-[44px] sm:px-[36px] sm:py-[56px] lg:px-[40px] lg:pt-[28px] lg:pb-[22px] xl:px-[56px] xl:pt-[34px] xl:pb-[26px]"
+      className="relative overflow-x-hidden w-full lg:min-h-dvh flex flex-col justify-between bg-[color:var(--k-efe8da)] cream-grid text-[color:var(--k-1f1c18)] px-[18px] py-[44px] sm:px-[36px] sm:py-[56px] lg:px-[40px] lg:pt-[28px] lg:pb-[22px] xl:px-[56px] xl:pt-[34px] xl:pb-[26px]"
     >
       {/* Subtle Ambient Floating Light Accent */}
       <div
         aria-hidden="true"
         data-float
-        className="pointer-events-none hidden lg:block absolute right-[6%] top-[6%] h-[150px] w-[150px] rounded-[34px] border border-[#C5B9A4]/50 rotate-6"
+        className="pointer-events-none hidden lg:block absolute right-[6%] top-[6%] h-[150px] w-[150px] rounded-[34px] border border-[color:var(--k-c5b9a4)]/50 rotate-6"
       />
 
       <div className="relative z-10 w-full max-w-[1320px] mx-auto flex-1 flex flex-col justify-between gap-[18px] xl:gap-[22px]">
         {/* Top Editorial Header Above Contact Grid */}
         <div
           data-h-reveal
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-[10px] border-b border-[#DED5C5] pb-[12px]"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-[10px] border-b border-[color:var(--k-ded5c5)] pb-[12px]"
         >
           <div className="space-y-[4px]">
             <span
               aria-hidden="true"
-              className="inline-flex items-center gap-[8px] text-xs font-bold tracking-[0.12em] uppercase text-[#C45A1A]"
+              className="inline-flex items-center gap-[8px] text-xs font-bold tracking-[0.12em] uppercase text-[color:var(--k-c45a1a)]"
             >
-              <span className="h-[2px] w-[18px] bg-[#C45A1A]" />
+              <span className="h-[2px] w-[18px] bg-[color:var(--k-c45a1a)]" />
             </span>
             <h2
               id="contact-heading"
-              className="text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-extrabold leading-[1.04] tracking-[-0.03em] text-[#1F1C18]"
+              className="text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-extrabold leading-[1.04] tracking-[-0.03em] text-[color:var(--k-1f1c18)]"
             >
               Get In Touch
             </h2>
           </div>
 
-          <p className="max-w-[460px] text-xs sm:text-sm leading-[1.6] text-[#5B544B]">
+          <p className="max-w-[460px] text-xs sm:text-sm leading-[1.6] text-[color:var(--k-5b544b)]">
             Have a project in mind or looking for a Frontend Developer? Drop a
             message below or connect through your preferred channel.
           </p>
@@ -201,21 +201,21 @@ export function ContactSection() {
             className="lg:col-span-5 flex flex-col gap-[10px]"
           >
             {/* Compact Email Card */}
-            <div className="rounded-[12px] border border-[#C5B9A4] bg-[#FFFDF8] px-[14px] py-[11px] sm:px-[16px] sm:py-[12px] text-[#1F1C18] shadow-[0_10px_26px_-18px_rgba(31,28,24,0.12)] transition-colors duration-200 hover:border-[#C45A1A]/75">
+            <div className="rounded-[12px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] px-[14px] py-[11px] sm:px-[16px] sm:py-[12px] text-[color:var(--k-1f1c18)] shadow-[0_10px_26px_-18px_rgba(31,28,24,0.12)] transition-colors duration-200 hover:border-[color:var(--k-c45a1a)]/75">
               <div className="flex flex-wrap items-center justify-between gap-[10px]">
                 <div className="flex items-center gap-[11px] min-w-0">
-                  <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] bg-[#EFE8DA] border border-[#DED5C5] text-[#C45A1A]">
+                  <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] bg-[color:var(--k-efe8da)] border border-[color:var(--k-ded5c5)] text-[color:var(--k-c45a1a)]">
                     <Mail aria-hidden="true" className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#5B544B]">
+                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-[color:var(--k-5b544b)]">
                       Email
                     </div>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
                       title={CONTACT_INFO.email}
                       data-cursor="MAIL"
-                      className="block truncate text-[13px] sm:text-sm font-bold text-[#1F1C18] underline decoration-[#C45A1A] decoration-2 underline-offset-4 motion-surface hover:text-[#C45A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+                      className="block truncate text-[13px] sm:text-sm font-bold text-[color:var(--k-1f1c18)] underline decoration-[color:var(--k-c45a1a)] decoration-2 underline-offset-4 motion-surface hover:text-[color:var(--k-c45a1a)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
                     >
                       {CONTACT_INFO.email}
                     </a>
@@ -227,11 +227,11 @@ export function ContactSection() {
                   onClick={handleCopyEmail}
                   data-cursor={copied ? "OK" : "COPY"}
                   aria-label={`Copy email address ${CONTACT_INFO.email}`}
-                  className="inline-flex items-center gap-[5px] rounded-full border border-[#C5B9A4] bg-[#F7F3EA] px-[11px] py-[5.5px] text-[11.5px] font-bold text-[#1F1C18] motion-surface hover:border-[#1F1C18] hover:bg-[#1F1C18] hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer"
+                  className="inline-flex items-center gap-[5px] rounded-full border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-f7f3ea)] px-[11px] py-[5.5px] text-[11.5px] font-bold text-[color:var(--k-1f1c18)] motion-surface hover:border-[color:var(--k-1f1c18)] hover:bg-[color:var(--kb-1f1c18)] hover:text-[color:var(--kt-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check aria-hidden="true" className="h-3 w-3 text-[#C45A1A]" />
+                      <Check aria-hidden="true" className="h-3 w-3 text-[color:var(--k-c45a1a)]" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -248,16 +248,16 @@ export function ContactSection() {
             </div>
 
             {/* Compact Location Card */}
-            <div className="rounded-[12px] border border-[#C5B9A4] bg-[#FFFDF8] px-[14px] py-[11px] sm:px-[16px] sm:py-[12px] text-[#1F1C18] shadow-[0_10px_26px_-18px_rgba(31,28,24,0.12)] transition-colors duration-200 hover:border-[#C45A1A]/75">
+            <div className="rounded-[12px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] px-[14px] py-[11px] sm:px-[16px] sm:py-[12px] text-[color:var(--k-1f1c18)] shadow-[0_10px_26px_-18px_rgba(31,28,24,0.12)] transition-colors duration-200 hover:border-[color:var(--k-c45a1a)]/75">
               <div className="flex items-center gap-[11px]">
-                <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] bg-[#EFE8DA] border border-[#DED5C5] text-[#C45A1A]">
+                <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] bg-[color:var(--k-efe8da)] border border-[color:var(--k-ded5c5)] text-[color:var(--k-c45a1a)]">
                   <MapPin aria-hidden="true" className="h-4 w-4" />
                 </span>
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#5B544B]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[color:var(--k-5b544b)]">
                     Location
                   </div>
-                  <div className="text-[13px] sm:text-sm font-bold text-[#1F1C18]">
+                  <div className="text-[13px] sm:text-sm font-bold text-[color:var(--k-1f1c18)]">
                     {CONTACT_INFO.location}
                   </div>
                 </div>
@@ -265,12 +265,12 @@ export function ContactSection() {
             </div>
 
             {/* Social Profiles List (Each Link on Its Own Named Line) */}
-            <div className="flex-1 flex flex-col gap-[10px] rounded-[14px] border border-[#C5B9A4] bg-[#FFFDF8] p-[14px] sm:p-[16px] shadow-[0_14px_32px_-18px_rgba(31,28,24,0.12)]">
-              <div className="flex items-center justify-between border-b border-[#EFE8DA] pb-[8px]">
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#5B544B]">
+            <div className="flex-1 flex flex-col gap-[10px] rounded-[14px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] p-[14px] sm:p-[16px] shadow-[0_14px_32px_-18px_rgba(31,28,24,0.12)]">
+              <div className="flex items-center justify-between border-b border-[color:var(--k-efe8da)] pb-[8px]">
+                <span className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--k-5b544b)]">
                   Social Profiles
                 </span>
-                <span className="text-[11px] font-semibold text-[#B34D12]">
+                <span className="text-[11px] font-semibold text-[color:var(--k-b34d12)]">
                   Connect Directly
                 </span>
               </div>
@@ -281,7 +281,7 @@ export function ContactSection() {
           {/* Right Column: Tall Ivory Contact Form */}
           <div
             data-h-reveal
-            className="lg:col-span-7 flex flex-col justify-center rounded-[14px] border border-[#C5B9A4] bg-[#FFFDF8] p-[22px] sm:p-[28px] shadow-[0_24px_56px_-22px_rgba(31,28,24,0.12)]"
+            className="lg:col-span-7 flex flex-col justify-center rounded-[14px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] p-[22px] sm:p-[28px] shadow-[0_24px_56px_-22px_rgba(31,28,24,0.12)]"
           >
             {deliveryState !== "idle" ? (
               <div
@@ -291,8 +291,8 @@ export function ContactSection() {
                 <div
                   className={`mx-auto flex h-[56px] w-[56px] items-center justify-center rounded-[14px] ${
                     deliveryState === "delivered"
-                      ? "bg-[#B34D12] text-[#FFFDF8]"
-                      : "bg-[#24211D] text-[#D97706]"
+                      ? "bg-[color:var(--k-b34d12)] text-[color:var(--kt-fffdf8)]"
+                      : "bg-[color:var(--kb-24211d)] text-[color:var(--k-d97706)]"
                   }`}
                 >
                   {deliveryState === "delivered" ? (
@@ -302,16 +302,16 @@ export function ContactSection() {
                   )}
                 </div>
                 <div className="space-y-[7px]">
-                  <h3 className="text-2xl font-extrabold text-[#1F1C18]">
+                  <h3 className="text-2xl font-extrabold text-[color:var(--k-1f1c18)]">
                     {deliveryState === "delivered"
                       ? "Message delivered"
                       : "Send via your email client"}
                   </h3>
-                  <p className="mx-auto max-w-md text-sm text-[#5B544B]">
+                  <p className="mx-auto max-w-md text-sm text-[color:var(--k-5b544b)]">
                     {deliveryState === "delivered" ? (
                       <>
                         Thanks, {values.name}. Your inquiry has been delivered to{" "}
-                        <span className="font-bold text-[#B34D12]">
+                        <span className="font-bold text-[color:var(--k-b34d12)]">
                           {CONTACT_INFO.email}
                         </span>
                         .
@@ -367,7 +367,7 @@ export function ContactSection() {
                 {submitError ? (
                   <p
                     role="alert"
-                    className="text-xs font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-[8px] px-[12px] py-[8px]"
+                    className="text-xs font-semibold text-[color:var(--k-dc2626)] bg-[color:var(--k-fef2f2)] border border-[color:var(--k-fecaca)] rounded-[8px] px-[12px] py-[8px]"
                   >
                     {submitError}
                   </p>
@@ -376,7 +376,7 @@ export function ContactSection() {
                   <div className="space-y-[6px]">
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-bold text-[#1F1C18]"
+                      className="block text-xs font-bold text-[color:var(--k-1f1c18)]"
                     >
                       Your Name
                     </label>
@@ -399,14 +399,14 @@ export function ContactSection() {
                         }
                       }}
                       className={`${inputBaseClass} ${errors.name
-                        ? "border-[#DC2626]"
-                        : "border-[#DED5C5] hover:border-[#C45A1A]"
+                        ? "border-[color:var(--k-dc2626)]"
+                        : "border-[color:var(--k-ded5c5)] hover:border-[color:var(--k-c45a1a)]"
                         }`}
                     />
                     {errors.name ? (
                       <p
                         id="contact-name-error"
-                        className="text-xs font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-[6px] px-[10px] py-[6px]"
+                        className="text-xs font-semibold text-[color:var(--k-dc2626)] bg-[color:var(--k-fef2f2)] border border-[color:var(--k-fecaca)] rounded-[6px] px-[10px] py-[6px]"
                       >
                         {errors.name}
                       </p>
@@ -416,7 +416,7 @@ export function ContactSection() {
                   <div className="space-y-[6px]">
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-bold text-[#1F1C18]"
+                      className="block text-xs font-bold text-[color:var(--k-1f1c18)]"
                     >
                       Your Email
                     </label>
@@ -442,14 +442,14 @@ export function ContactSection() {
                         }
                       }}
                       className={`${inputBaseClass} ${errors.email
-                        ? "border-[#DC2626]"
-                        : "border-[#DED5C5] hover:border-[#C45A1A]"
+                        ? "border-[color:var(--k-dc2626)]"
+                        : "border-[color:var(--k-ded5c5)] hover:border-[color:var(--k-c45a1a)]"
                         }`}
                     />
                     {errors.email ? (
                       <p
                         id="contact-email-error"
-                        className="text-xs font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-[6px] px-[10px] py-[6px]"
+                        className="text-xs font-semibold text-[color:var(--k-dc2626)] bg-[color:var(--k-fef2f2)] border border-[color:var(--k-fecaca)] rounded-[6px] px-[10px] py-[6px]"
                       >
                         {errors.email}
                       </p>
@@ -460,7 +460,7 @@ export function ContactSection() {
                 <div className="space-y-[6px]">
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-bold text-[#1F1C18]"
+                    className="block text-xs font-bold text-[color:var(--k-1f1c18)]"
                   >
                     Subject
                   </label>
@@ -474,14 +474,14 @@ export function ContactSection() {
                     onChange={(e) =>
                       setValues((prev) => ({ ...prev, subject: e.target.value }))
                     }
-                    className={`${inputBaseClass} border-[#DED5C5] hover:border-[#C45A1A]`}
+                    className={`${inputBaseClass} border-[color:var(--k-ded5c5)] hover:border-[color:var(--k-c45a1a)]`}
                   />
                 </div>
 
                 <div className="space-y-[6px]">
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-bold text-[#1F1C18]"
+                    className="block text-xs font-bold text-[color:var(--k-1f1c18)]"
                   >
                     Message
                   </label>
@@ -507,14 +507,14 @@ export function ContactSection() {
                       }
                     }}
                     className={`${inputBaseClass} resize-none min-h-[115px] xl:min-h-[145px] ${errors.message
-                      ? "border-[#DC2626]"
-                      : "border-[#DED5C5] hover:border-[#C45A1A]"
+                      ? "border-[color:var(--k-dc2626)]"
+                      : "border-[color:var(--k-ded5c5)] hover:border-[color:var(--k-c45a1a)]"
                       }`}
                   />
                   {errors.message ? (
                     <p
                       id="contact-message-error"
-                      className="text-xs font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-[6px] px-[10px] py-[6px]"
+                      className="text-xs font-semibold text-[color:var(--k-dc2626)] bg-[color:var(--k-fef2f2)] border border-[color:var(--k-fecaca)] rounded-[6px] px-[10px] py-[6px]"
                     >
                       {errors.message}
                     </p>
@@ -556,7 +556,7 @@ export function ContactSection() {
           </div>
         </div>
         {/* Bottom Colophon */}
-        <div className="pt-[12px] border-t border-[#DED5C5] flex items-center justify-between text-xs font-medium text-[#5B544B]">
+        <div className="pt-[12px] border-t border-[color:var(--k-ded5c5)] flex items-center justify-between text-xs font-medium text-[color:var(--k-5b544b)]">
           <p suppressHydrationWarning>
             © {currentYear} {SITE_CONFIG.name}. All Rights Reserved.
           </p>

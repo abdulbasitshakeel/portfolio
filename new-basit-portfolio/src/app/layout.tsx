@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { VIEWPORT_FIT_SCRIPT } from "@/lib/viewportFit";
+import { InlineScript } from "@/components/InlineScript";
 import "./globals.css";
 
 const monaSans = Mona_Sans({
@@ -93,10 +96,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${monaSans.variable} h-full`}>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${monaSans.variable} h-full`}
+    >
+      <head>
+        {/* Applies the saved / OS theme before first paint (no light-dark flash) */}
+        <InlineScript html={THEME_INIT_SCRIPT} />
+        {/* Desktop proportional fit factor (--fit), kept in sync on resize */}
+        <InlineScript html={VIEWPORT_FIT_SCRIPT} />
+      </head>
       <body
         suppressHydrationWarning
-        className="min-h-full bg-[#F7F3EA] text-[#1F1C18] font-sans antialiased"
+        className="min-h-full bg-[color:var(--k-f7f3ea)] text-[color:var(--k-1f1c18)] font-sans antialiased"
       >
         {/* If JavaScript is unavailable, never leave the intro loader covering the page */}
         <noscript>
@@ -104,7 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-[14px] focus:top-[14px] focus:z-100 focus:rounded-[8.39px] focus:bg-[#24211D] focus:px-[21px] focus:py-[11px] focus:text-sm focus:font-semibold focus:text-[#F7F3EA] focus:outline-2 focus:outline-offset-2 focus:outline-[#C45A1A]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-[14px] focus:top-[14px] focus:z-100 focus:rounded-[8.39px] focus:bg-[color:var(--kb-24211d)] focus:px-[21px] focus:py-[11px] focus:text-sm focus:font-semibold focus:text-[color:var(--kt-f7f3ea)] focus:outline-2 focus:outline-offset-2 focus:outline-[color:var(--k-c45a1a)]"
         >
           Skip to main content
         </a>

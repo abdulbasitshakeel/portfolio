@@ -93,15 +93,15 @@ export function CustomCursor() {
         ref={ringRef}
         className={`fixed left-0 top-0 rounded-[37.61px] border transition-[width,height,background-color,border-color] duration-200 ease-out ${
           isPointer
-            ? "h-[44px] w-[44px] border-[#C45A1A] bg-[#C45A1A]/12"
-            : "h-[34px] w-[34px] border-[#C45A1A]/75 bg-transparent"
+            ? "h-[44px] w-[44px] border-[color:var(--k-c45a1a)] bg-[color:var(--k-c45a1a)]/12"
+            : "h-[34px] w-[34px] border-[color:var(--k-c45a1a)]/75 bg-transparent"
         }`}
       />
 
       {/* Inner Precision Dot */}
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 rounded-[37.61px] bg-[#C45A1A] transition-[width,height] duration-150 ${
+        className={`fixed left-0 top-0 rounded-[37.61px] bg-[color:var(--k-c45a1a)] transition-[width,height] duration-150 ${
           isPointer ? "h-[6px] w-[6px]" : "h-[7px] w-[7px]"
         }`}
       />

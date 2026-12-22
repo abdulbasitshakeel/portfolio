@@ -2,14 +2,14 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
 import {
   ARCHIVE_PROJECTS,
   CONTACT_INFO,
   HOME_CONTENT,
   NAV_LINKS,
 } from "@/data/portfolio";
-import { useCurrentYear } from "@/hooks/useCurrentYear";
+import { useTheme } from "@/hooks/useTheme";
 import { trapDialogFocus } from "@/lib/focusTrap";
 import { useHorizontalScroll } from "@/components/HorizontalContext";
 import { SocialHeaderLinks, SocialIconLinks } from "@/components/SocialIcons";
@@ -69,48 +69,48 @@ function SectionMiniWireframe({
 }) {
   if (kind === "home") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] space-y-[7px]">
-        <div className="h-[10px] w-24 rounded-[37.61px] bg-[#C45A1A]/75" />
-        <div className="h-[18px] w-44 rounded-[6.125px] bg-[#1F1C18]" />
-        <div className="h-[12px] w-32 rounded-[6.125px] bg-[#5B544B]/60" />
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] space-y-[7px]">
+        <div className="h-[10px] w-24 rounded-[37.61px] bg-[color:var(--k-c45a1a)]/75" />
+        <div className="h-[18px] w-44 rounded-[6.125px] bg-[color:var(--kb-1f1c18)]" />
+        <div className="h-[12px] w-32 rounded-[6.125px] bg-[color:var(--k-5b544b)]/60" />
         <div className="pt-[4px] flex justify-end gap-[7px]">
-          <span className="h-[22px] w-[48px] rounded-[6.125px] border border-[#C5B9A4] bg-[#FFFDF8]" />
-          <span className="h-[22px] w-[48px] rounded-[6.125px] border border-[#C5B9A4] bg-[#FFFDF8]" />
+          <span className="h-[22px] w-[48px] rounded-[6.125px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)]" />
+          <span className="h-[22px] w-[48px] rounded-[6.125px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)]" />
         </div>
       </div>
     );
   }
   if (kind === "about") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] grid grid-cols-2 gap-[7px]">
-        <div className="h-[34px] rounded-[6.125px] border border-[#C45A1A] bg-[#FFFDF8] p-[6px]">
-          <div className="h-[6px] w-10 rounded-[37.61px] bg-[#C45A1A]" />
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] grid grid-cols-2 gap-[7px]">
+        <div className="h-[34px] rounded-[6.125px] border border-[color:var(--k-c45a1a)] bg-[color:var(--k-fffdf8)] p-[6px]">
+          <div className="h-[6px] w-10 rounded-[37.61px] bg-[color:var(--k-c45a1a)]" />
         </div>
-        <div className="h-[34px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8] p-[6px]">
-          <div className="h-[6px] w-12 rounded-[37.61px] bg-[#1F1C18]/70" />
+        <div className="h-[34px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] p-[6px]">
+          <div className="h-[6px] w-12 rounded-[37.61px] bg-[color:var(--kb-1f1c18)]/70" />
         </div>
-        <div className="col-span-2 h-[18px] rounded-[6.125px] border border-[#DED5C5] bg-[#EFE8DA]" />
+        <div className="col-span-2 h-[18px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-efe8da)]" />
       </div>
     );
   }
   if (kind === "services") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] grid grid-cols-4 gap-[5px]">
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] grid grid-cols-4 gap-[5px]">
         {[true, false, false, false, false, false, true, false].map((accent, i) => (
           <div
             key={i}
             className={`h-[24px] rounded-[5px] border p-[4px] flex flex-col justify-between ${
               accent
-                ? "border-[#C45A1A] bg-[#FFFDF8]"
-                : "border-[#DED5C5] bg-[#EFE8DA]"
+                ? "border-[color:var(--k-c45a1a)] bg-[color:var(--k-fffdf8)]"
+                : "border-[color:var(--k-ded5c5)] bg-[color:var(--k-efe8da)]"
             }`}
           >
             <span
               className={`h-[4px] w-4 rounded-full ${
-                accent ? "bg-[#C45A1A]" : "bg-[#1F1C18]/45"
+                accent ? "bg-[color:var(--k-c45a1a)]" : "bg-[color:var(--kb-1f1c18)]/45"
               }`}
             />
-            <span className="h-[3px] w-full rounded-full bg-[#5B544B]/35" />
+            <span className="h-[3px] w-full rounded-full bg-[color:var(--k-5b544b)]/35" />
           </div>
         ))}
       </div>
@@ -118,26 +118,26 @@ function SectionMiniWireframe({
   }
   if (kind === "journey") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] space-y-[7px]">
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] space-y-[7px]">
         <div className="flex gap-[5px]">
-          <span className="h-[10px] w-12 rounded-full bg-[#24211D]" />
-          <span className="h-[10px] w-10 rounded-full bg-[#DED5C5]" />
-          <span className="h-[10px] w-12 rounded-full bg-[#DED5C5]" />
+          <span className="h-[10px] w-12 rounded-full bg-[color:var(--kb-24211d)]" />
+          <span className="h-[10px] w-10 rounded-full bg-[color:var(--k-ded5c5)]" />
+          <span className="h-[10px] w-12 rounded-full bg-[color:var(--k-ded5c5)]" />
         </div>
         <div className="grid grid-cols-3 gap-[6px]">
           {[true, false, false].map((active, i) => (
             <div
               key={i}
               className={`h-[38px] rounded-[6.125px] border p-[5px] flex flex-col justify-between ${active
-                ? "border-[#C45A1A] bg-[#FFFDF8]"
-                : "border-[#DED5C5] bg-[#EFE8DA]"
+                ? "border-[color:var(--k-c45a1a)] bg-[color:var(--k-fffdf8)]"
+                : "border-[color:var(--k-ded5c5)] bg-[color:var(--k-efe8da)]"
                 }`}
             >
               <span
-                className={`h-[4px] w-7 rounded-full ${active ? "bg-[#C45A1A]" : "bg-[#5B544B]/50"
+                className={`h-[4px] w-7 rounded-full ${active ? "bg-[color:var(--k-c45a1a)]" : "bg-[color:var(--k-5b544b)]/50"
                   }`}
               />
-              <span className="h-[7px] w-full rounded-[4px] bg-[#1F1C18]/75" />
+              <span className="h-[7px] w-full rounded-[4px] bg-[color:var(--kb-1f1c18)]/75" />
             </div>
           ))}
         </div>
@@ -146,16 +146,16 @@ function SectionMiniWireframe({
   }
   if (kind === "skills") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] space-y-[6px]">
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] space-y-[6px]">
         {[95, 88, 92].map((w, i) => (
           <div key={i} className="space-y-[3px]">
             <div className="flex justify-between">
-              <span className="h-[4px] w-14 rounded-full bg-[#1F1C18]/70" />
-              <span className="h-[4px] w-6 rounded-full bg-[#C45A1A]" />
+              <span className="h-[4px] w-14 rounded-full bg-[color:var(--kb-1f1c18)]/70" />
+              <span className="h-[4px] w-6 rounded-full bg-[color:var(--k-c45a1a)]" />
             </div>
-            <div className="h-[5px] w-full rounded-full bg-[#DED5C5] overflow-hidden">
+            <div className="h-[5px] w-full rounded-full bg-[color:var(--k-ded5c5)] overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#C45A1A]"
+                className="h-full rounded-full bg-[color:var(--k-c45a1a)]"
                 style={{ width: `${w}%` }}
               />
             </div>
@@ -166,38 +166,39 @@ function SectionMiniWireframe({
   }
   if (kind === "projects") {
     return (
-      <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] grid grid-cols-2 gap-[7px]">
-        <div className="h-[52px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8] overflow-hidden">
-          <div className="h-[24px] bg-[#24211D]" />
+      <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] grid grid-cols-2 gap-[7px]">
+        <div className="h-[52px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] overflow-hidden">
+          <div className="h-[24px] bg-[color:var(--kb-24211d)]" />
           <div className="p-[5px]">
-            <div className="h-[6px] w-14 rounded-[37.61px] bg-[#C45A1A]" />
+            <div className="h-[6px] w-14 rounded-[37.61px] bg-[color:var(--k-c45a1a)]" />
           </div>
         </div>
-        <div className="h-[52px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8] overflow-hidden">
-          <div className="h-[24px] bg-[#35302A]" />
+        <div className="h-[52px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] overflow-hidden">
+          <div className="h-[24px] bg-[color:var(--kb-35302a)]" />
           <div className="p-[5px]">
-            <div className="h-[6px] w-12 rounded-[37.61px] bg-[#1F1C18]" />
+            <div className="h-[6px] w-12 rounded-[37.61px] bg-[color:var(--kb-1f1c18)]" />
           </div>
         </div>
       </div>
     );
   }
   return (
-    <div className="rounded-[8.39px] border border-[#DED5C5] bg-[#F7F3EA] p-[11px] space-y-[6px]">
+    <div className="rounded-[8.39px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] p-[11px] space-y-[6px]">
       <div className="grid grid-cols-2 gap-[6px]">
-        <div className="h-[16px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8]" />
-        <div className="h-[16px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8]" />
+        <div className="h-[16px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)]" />
+        <div className="h-[16px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)]" />
       </div>
-      <div className="h-[22px] rounded-[6.125px] border border-[#DED5C5] bg-[#FFFDF8]" />
+      <div className="h-[22px] rounded-[6.125px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)]" />
       <div className="flex justify-end">
-        <div className="h-[14px] w-16 rounded-[37.61px] bg-[#C45A1A]" />
+        <div className="h-[14px] w-16 rounded-[37.61px] bg-[color:var(--k-c45a1a)]" />
       </div>
     </div>
   );
 }
 
 export function RailNavigation() {
-  const currentYear = useCurrentYear();
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
   const {
     activeSection,
     scrollProgress,
@@ -404,7 +405,7 @@ export function RailNavigation() {
       {/* Light Theme Desktop Left Architectural Rail + Mobile/Tablet Top Bar */}
       <aside
         aria-label="Site navigation rail"
-        className="fixed top-0 left-0 z-70 w-full h-[56px] lg:h-dvh lg:w-[64px] border-b lg:border-b-0 lg:border-r border-[#DED5C5] bg-[#FFFDF8] text-[#1F1C18] flex lg:flex-col items-center justify-between"
+        className="fixed top-0 left-0 z-70 w-full h-[56px] lg:h-dvh lg:w-[64px] border-b lg:border-b-0 lg:border-r border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] text-[color:var(--k-1f1c18)] flex lg:flex-col items-center justify-between"
       >
         {/* Top Block Above "Folio — Edition": Animated Architectural Menu Toggle + Quick Chapter Dots */}
         <div className="flex lg:w-full lg:flex-col items-center shrink-0">
@@ -420,15 +421,15 @@ export function RailNavigation() {
                 ? "Close navigation index"
                 : "Menu — Open navigation index"
             }
-            className={`group relative overflow-hidden flex h-[56px] w-[56px] lg:h-[64px] lg:w-full shrink-0 flex-col items-center justify-center gap-[5px] border-r lg:border-r-0 lg:border-b border-[#DED5C5] transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1F1C18] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${drawerOpen
-              ? "bg-[#24211D] text-[#FFFDF8]"
-              : "bg-[#B34D12] text-[#FFFDF8] hover:text-[#FFFDF8]"
+            className={`group relative overflow-hidden flex h-[56px] w-[56px] lg:h-[64px] lg:w-full shrink-0 flex-col items-center justify-center gap-[5px] border-r lg:border-r-0 lg:border-b border-[color:var(--k-ded5c5)] transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--k-1f1c18)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${drawerOpen
+              ? "bg-[color:var(--kb-24211d)] text-[color:var(--kt-fffdf8)]"
+              : "bg-[color:var(--k-b34d12)] text-[color:var(--kt-fffdf8)] hover:text-[color:var(--kt-fffdf8)]"
               }`}
           >
             {/* Radial Espresso Ink Bloom from Corner on Hover */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 -right-3 h-[42px] w-[42px] rounded-[37.61px] bg-linear-to-tr from-[#24211D] via-[#35302A] to-[#1F1C18] scale-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[3.2]"
+              className="pointer-events-none absolute -bottom-3 -right-3 h-[42px] w-[42px] rounded-[37.61px] bg-linear-to-tr from-[color:var(--kb-24211d)] via-[color:var(--kb-35302a)] to-[color:var(--kb-1f1c18)] scale-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[3.2]"
             />
 
             {/* Rotating Dashed Orbital Ring Revealed on Hover */}
@@ -442,7 +443,7 @@ export function RailNavigation() {
                 cy="32"
                 r="26"
                 fill="none"
-                stroke="#FFFDF8"
+                style={{ stroke: "var(--kt-fffdf8)" }}
                 strokeOpacity="0.45"
                 strokeWidth="1.25"
                 strokeDasharray="3 4"
@@ -474,7 +475,7 @@ export function RailNavigation() {
               />
               {/* Ivory Corner Accent Dot */}
               {!drawerOpen ? (
-                <span className="absolute right-0 top-[6px] h-[4px] w-[4px] rounded-[37.61px] bg-[#FFFDF8] transition-all duration-300 group-hover:opacity-0 group-hover:scale-0" />
+                <span className="absolute right-0 top-[6px] h-[4px] w-[4px] rounded-[37.61px] bg-[color:var(--k-fffdf8)] transition-all duration-300 group-hover:opacity-0 group-hover:scale-0" />
               ) : null}
             </span>
 
@@ -495,7 +496,7 @@ export function RailNavigation() {
           {/* Desktop Quick Chapter Pips Right Above "Folio — Edition" */}
           <nav
             aria-label="Quick chapter index"
-            className="hidden lg:flex flex-col items-center gap-[9px] xl:gap-[11px] py-[14px] xl:py-[18px] w-full border-b border-[#DED5C5]"
+            className="hidden lg:flex flex-col items-center gap-[9px] xl:gap-[11px] h-short:gap-[5px] h-tall:gap-[14px] h-xtall:gap-[18px] py-[14px] xl:py-[18px] h-short:py-[10px] h-tall:py-[22px] w-full border-b border-[color:var(--k-ded5c5)]"
           >
             {NAV_LINKS.map((item, idx) => {
               const isActive = activeSection === item.id;
@@ -506,20 +507,20 @@ export function RailNavigation() {
                   data-cursor={String(idx + 1).padStart(2, "0")}
                   aria-label={`Jump to ${item.label}`}
                   onClick={() => scrollToSection(item.id)}
-                  className="group/pip relative flex h-[18px] w-[34px] items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer"
+                  className="group/pip relative flex h-[18px] w-[34px] items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
                 >
                   <span
                     className={`block rounded-[37.61px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
-                      ? "h-[6px] w-[22px] bg-[#C45A1A]"
-                      : "h-[4px] w-[10px] bg-[#C5B9A4] group-hover/pip:w-[16px] group-hover/pip:bg-[#1F1C18]"
+                      ? "h-[6px] w-[22px] bg-[color:var(--k-c45a1a)]"
+                      : "h-[4px] w-[10px] bg-[color:var(--k-c5b9a4)] group-hover/pip:w-[16px] group-hover/pip:bg-[color:var(--kb-1f1c18)]"
                       }`}
                   />
                   {/* Slide-out label on hover */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-[48px] whitespace-nowrap rounded-[6.125px] border border-[#C5B9A4] bg-[#FFFDF8] px-[10px] py-[4px] text-[11px] font-bold text-[#1F1C18] opacity-0 -translate-x-2 shadow-[0_8px_20px_-8px_rgba(31,28,24,0.2)] transition-all duration-200 group-hover/pip:opacity-100 group-hover/pip:translate-x-0"
+                    className="pointer-events-none absolute left-[48px] whitespace-nowrap rounded-[6.125px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] px-[10px] py-[4px] text-[11px] font-bold text-[color:var(--k-1f1c18)] opacity-0 -translate-x-2 shadow-[0_8px_20px_-8px_rgba(31,28,24,0.2)] transition-all duration-200 group-hover/pip:opacity-100 group-hover/pip:translate-x-0"
                   >
-                    <span className="text-[#C45A1A] mr-[5px]">
+                    <span className="text-[color:var(--k-c45a1a)] mr-[5px]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     {item.label}
@@ -536,7 +537,7 @@ export function RailNavigation() {
           <button
             type="button"
             onClick={() => scrollToSection("contact")}
-            className="shrink-0 rounded-[37.61px] bg-[#B34D12] px-[14px] py-[7px] text-xs sm:text-[13px] font-bold text-[#FFFDF8] motion-surface hover:bg-[#1F1C18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer"
+            className="shrink-0 rounded-[37.61px] bg-[color:var(--k-b34d12)] px-[14px] py-[7px] text-xs sm:text-[13px] font-bold text-[color:var(--kt-fffdf8)] motion-surface hover:bg-[color:var(--kb-1f1c18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
           >
             {HOME_CONTENT.primaryCta}
           </button>
@@ -545,49 +546,41 @@ export function RailNavigation() {
         {/* Mobile / Tablet Scroll Progress Line (desktop uses the vertical TRACK meter) */}
         <span
           aria-hidden="true"
-          className="lg:hidden pointer-events-none absolute left-0 -bottom-px h-[2px] w-full origin-left bg-linear-to-r from-[#C45A1A] via-[#D97706] to-[#B34D12] transition-transform duration-150 ease-out"
+          className="lg:hidden pointer-events-none absolute left-0 -bottom-px h-[2px] w-full origin-left bg-linear-to-r from-[color:var(--k-c45a1a)] via-[color:var(--k-d97706)] to-[color:var(--k-b34d12)] transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }}
         />
 
         {/* Desktop Vertical Rotated Metadata Rail */}
-        <div className="hidden lg:flex flex-1 min-h-0 flex-col items-center justify-between py-[16px] xl:py-[22px] w-full select-none">
+        <div className="hidden lg:flex flex-1 min-h-0 flex-col items-center justify-between gap-[12px] py-[16px] xl:py-[22px] h-short:py-[12px] h-tall:py-[26px] h-xtall:py-[34px] w-full select-none overflow-hidden">
           <span
             style={{ writingMode: "vertical-rl" }}
-            className="rotate-180 text-[11px] xl:text-xs font-semibold tracking-[0.14em] text-[#5B544B]"
+            className="rotate-180 whitespace-nowrap text-[11px] xl:text-xs h-short:text-[10px] h-tall:text-[13px] h-xtall:text-[14px] font-semibold tracking-[0.14em] h-tall:tracking-[0.18em] text-[color:var(--k-5b544b)]"
           >
             PortFolio — Edition
           </span>
 
           {/* Vertical Progress Telemetry Stack with Above/Below Readouts */}
-          <div className="flex flex-col items-center gap-[8px] xl:gap-[10px]">
+          <div className="flex flex-col items-center gap-[8px] xl:gap-[10px] h-tall:gap-[12px]">
 
             <div
               aria-hidden="true"
-              className="h-[52px] xl:h-[72px] w-[3px] rounded-[37.61px] bg-[#DED5C5] overflow-hidden"
+              className="h-[52px] xl:h-[72px] h-short:h-[40px] h-tall:h-[96px] h-xtall:h-[128px] w-[3px] rounded-[37.61px] bg-[color:var(--k-ded5c5)] overflow-hidden"
             >
               <div
-                className="w-full h-full origin-top bg-[#C45A1A] transition-transform duration-150 ease-out"
+                className="w-full h-full origin-top bg-[color:var(--k-c45a1a)] transition-transform duration-150 ease-out"
                 style={{ transform: `scaleY(${Math.max(0.08, scrollProgress)})` }}
               />
             </div>
 
             <div className="flex flex-col items-center gap-[2px] text-center">
-              <span className="text-[10px] font-extrabold leading-none tracking-[0.04em] text-[#1F1C18] tabular-nums">
+              <span className="text-[10px] h-tall:text-[11px] font-extrabold leading-none tracking-[0.04em] text-[color:var(--k-1f1c18)] tabular-nums">
                 {scrollPct}%
               </span>
-              <span className="text-[8.5px] font-bold tracking-[0.12em] text-[#5B544B]">
+              <span className="text-[8.5px] h-tall:text-[9.5px] font-bold tracking-[0.12em] text-[color:var(--k-5b544b)]">
                 TRACK
               </span>
             </div>
           </div>
-
-          <span
-            style={{ writingMode: "vertical-rl" }}
-            suppressHydrationWarning
-            className="rotate-180 text-[11px] xl:text-xs font-semibold tracking-widest text-[#5B544B] tabular-nums"
-          >
-            © {currentYear}
-          </span>
         </div>
       </aside>
 
@@ -600,14 +593,65 @@ export function RailNavigation() {
           aria-modal="true"
           aria-label="Portfolio navigation index"
           style={{ opacity: 0, transform: "translateX(-24px)" }}
-          className="fixed inset-0 top-[56px] lg:top-0 lg:left-[64px] z-65 bg-[#F7F3EA] cream-grid text-[#1F1C18] flex flex-col justify-between px-[20px] py-[20px] sm:px-[48px] sm:py-[28px] overflow-y-auto"
+          className="fixed inset-0 top-[56px] lg:top-0 lg:left-[64px] z-65 bg-[color:var(--k-f7f3ea)] cream-grid text-[color:var(--k-1f1c18)] flex flex-col justify-between px-[20px] py-[20px] sm:px-[48px] sm:py-[28px] overflow-y-auto"
         >
           {/* Top Bar */}
           <div>
             <div className="flex items-center justify-between gap-[14px] pb-[12px]">
-              <span className="nav-anim-item text-xs font-bold tracking-[0.14em] text-[#C45A1A]">
+              <span className="nav-anim-item text-xs font-bold tracking-[0.14em] text-[color:var(--k-c45a1a)]">
                 Navigation index · {currentSectionNum} / {totalSectionsNum}
               </span>
+
+              <div className="flex items-center gap-[8px] sm:gap-[10px]">
+              {/* Animated Light / Dark theme switch (circular ink reveal from the knob) */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                data-cursor={isDark ? "LIGHT" : "DARK"}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+                }}
+                className="nav-anim-item theme-anim group/theme inline-flex items-center gap-[9px] rounded-[37.61px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] py-[4px] pl-[4px] pr-[4px] sm:pr-[12px] text-sm font-bold tracking-wide text-[color:var(--k-1f1c18)] motion-surface hover:border-[color:var(--k-c45a1a)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-[28px] w-[52px] shrink-0 items-center rounded-[37.61px] bg-[color:var(--k-efe8da)] border border-[color:var(--k-ded5c5)]"
+                >
+                  {/* Track icons */}
+                  <Sun className="absolute left-[7px] h-3 w-3 text-[color:var(--k-938777)]" />
+                  <Moon className="absolute right-[7px] h-3 w-3 text-[color:var(--k-938777)]" />
+                  {/* Sliding knob */}
+                  <span
+                    className={`absolute top-[2px] left-[2px] flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[color:var(--k-c45a1a)] text-[color:var(--kt-fffdf8)] shadow-[0_6px_14px_-6px_rgba(196,90,26,0.7)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/theme:scale-105 ${
+                      isDark ? "translate-x-[24px]" : "translate-x-0"
+                    }`}
+                  >
+                    <Sun
+                      className={`absolute h-3.5 w-3.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                      }`}
+                    />
+                    <Moon
+                      className={`absolute h-3.5 w-3.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                      }`}
+                    />
+                  </span>
+                </span>
+                <span className="hidden sm:block relative h-[18px] w-[40px] overflow-hidden leading-[18px] text-left">
+                  <span
+                    className={`block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isDark ? "-translate-y-[18px]" : "translate-y-0"
+                    }`}
+                  >
+                    <span className="block">Light</span>
+                    <span className="block">Dark</span>
+                  </span>
+                </span>
+              </button>
 
               <button
                 ref={closeBtnRef}
@@ -620,12 +664,13 @@ export function RailNavigation() {
                     );
                   })
                 }
-                className="nav-anim-item text-sm font-bold tracking-wide text-[#1F1C18] px-[14px] py-[7px] rounded-[8.39px] border border-[#C5B9A4] bg-[#FFFDF8] motion-surface hover:border-[#1F1C18] hover:bg-[#1F1C18] hover:text-[#F7F3EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="nav-anim-item text-sm font-bold tracking-wide text-[color:var(--k-1f1c18)] px-[14px] py-[7px] rounded-[8.39px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] motion-surface hover:border-[color:var(--k-1f1c18)] hover:bg-[color:var(--kb-1f1c18)] hover:text-[color:var(--kt-f7f3ea)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 Close
               </button>
+              </div>
             </div>
-            <div className="nav-anim-rule h-px w-full bg-[#DED5C5]" />
+            <div className="nav-anim-rule h-px w-full bg-[color:var(--k-ded5c5)]" />
           </div>
 
           {/* Main Grid: Numbered Links (Left) + Live Wireframe Floating Chapter Preview (Right) */}
@@ -649,22 +694,22 @@ export function RailNavigation() {
                         onMouseEnter={() => setHoveredId(item.id)}
                         onFocus={() => setHoveredId(item.id)}
                         onClick={() => handleSelectSection(item.id)}
-                        className={`group/link relative flex w-full items-center gap-[14px] sm:gap-[20px] rounded-[12px] border px-[14px] sm:px-[16px] py-[5px] sm:py-[7px] text-left transition-[background-color,border-color,box-shadow] duration-320 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer ${
+                        className={`group/link relative flex w-full items-center gap-[14px] sm:gap-[20px] rounded-[12px] border px-[14px] sm:px-[16px] py-[5px] sm:py-[7px] text-left transition-[background-color,border-color,box-shadow] duration-320 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer ${
                           isActive
-                            ? "border-[#DED5C5]/75 bg-[#FFFDF8]/75 shadow-[0_10px_24px_-18px_rgba(31,28,24,0.12)] hover:border-[#DED5C5] hover:bg-[#FFFDF8] hover:shadow-[0_14px_30px_-16px_rgba(31,28,24,0.16)]"
-                            : "border-transparent bg-transparent hover:border-[#DED5C5] hover:bg-[#FFFDF8] hover:shadow-[0_14px_30px_-16px_rgba(31,28,24,0.14)]"
+                            ? "border-[color:var(--k-ded5c5)]/75 bg-[color:var(--k-fffdf8)]/75 shadow-[0_10px_24px_-18px_rgba(31,28,24,0.12)] hover:border-[color:var(--k-ded5c5)] hover:bg-[color:var(--k-fffdf8)] hover:shadow-[0_14px_30px_-16px_rgba(31,28,24,0.16)]"
+                            : "border-transparent bg-transparent hover:border-[color:var(--k-ded5c5)] hover:bg-[color:var(--k-fffdf8)] hover:shadow-[0_14px_30px_-16px_rgba(31,28,24,0.14)]"
                         }`}
                       >
                         <span
                           aria-hidden="true"
-                          className="h-[22px] sm:h-[28px] w-[3px] shrink-0 origin-center rounded-full bg-[#C45A1A] scale-y-0 opacity-0 transition-all duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:scale-y-100 group-hover/link:opacity-100 group-focus-visible/link:scale-y-100 group-focus-visible/link:opacity-100"
+                          className="h-[22px] sm:h-[28px] w-[3px] shrink-0 origin-center rounded-full bg-[color:var(--k-c45a1a)] scale-y-0 opacity-0 transition-all duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:scale-y-100 group-hover/link:opacity-100 group-focus-visible/link:scale-y-100 group-focus-visible/link:opacity-100"
                         />
 
                         <span
                           className={`text-xs sm:text-sm font-bold tabular-nums transition-colors duration-320 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isActive
-                              ? "text-[#1F1C18] group-hover/link:text-[#C45A1A]"
-                              : "text-[#B6A993] group-hover/link:text-[#C45A1A]"
+                              ? "text-[color:var(--k-1f1c18)] group-hover/link:text-[color:var(--k-c45a1a)]"
+                              : "text-[color:var(--k-b6a993)] group-hover/link:text-[color:var(--k-c45a1a)]"
                           }`}
                         >
                           {num}.
@@ -673,23 +718,23 @@ export function RailNavigation() {
                         <span
                           className={`text-[clamp(1.65rem,3.4vw,2.85rem)] font-extrabold leading-[1.08] tracking-[-0.03em] will-change-transform transition-[transform,color] duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-[12px] group-focus-visible/link:translate-x-[12px] ${
                             isActive
-                              ? "text-[#1F1C18] group-hover/link:text-[#C45A1A]"
-                              : "text-[#5B544B] group-hover/link:text-[#C45A1A]"
+                              ? "text-[color:var(--k-1f1c18)] group-hover/link:text-[color:var(--k-c45a1a)]"
+                              : "text-[color:var(--k-5b544b)] group-hover/link:text-[color:var(--k-c45a1a)]"
                           }`}
                         >
                           {item.label}
                         </span>
 
                         {isActive ? (
-                          <span className="hidden sm:inline-flex items-center gap-[5px] rounded-full border border-[#DED5C5] bg-[#FFFDF8] px-[10px] py-[3px] text-[10px] font-bold tracking-wider uppercase text-[#5B544B] transition-transform duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-[8px]">
-                            <span className="h-[5px] w-[5px] rounded-full bg-[#C45A1A]" />
+                          <span className="hidden sm:inline-flex items-center gap-[5px] rounded-full border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] px-[10px] py-[3px] text-[10px] font-bold tracking-wider uppercase text-[color:var(--k-5b544b)] transition-transform duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-[8px]">
+                            <span className="h-[5px] w-[5px] rounded-full bg-[color:var(--k-c45a1a)]" />
                             Current
                           </span>
                         ) : null}
 
                         <ArrowRight
                           aria-hidden="true"
-                          className="ml-auto h-5 w-5 shrink-0 opacity-0 -translate-x-3 text-[#5B544B] transition-[transform,opacity,color] duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:text-[#C45A1A] group-focus-visible/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:text-[#C45A1A]"
+                          className="ml-auto h-5 w-5 shrink-0 opacity-0 -translate-x-3 text-[color:var(--k-5b544b)] transition-[transform,opacity,color] duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:text-[color:var(--k-c45a1a)] group-focus-visible/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:text-[color:var(--k-c45a1a)]"
                         />
                       </button>
                     </li>
@@ -702,25 +747,25 @@ export function RailNavigation() {
             <aside className="nav-anim-preview hidden lg:block lg:col-span-4">
               <div
                 data-float
-                className="rounded-[14px] border border-[#C5B9A4] bg-[#FFFDF8] p-[21px] sm:p-[28px] shadow-[0_24px_60px_-24px_rgba(31,28,24,0.14)] space-y-[14px]"
+                className="rounded-[14px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] p-[21px] sm:p-[28px] shadow-[0_24px_60px_-24px_rgba(31,28,24,0.14)] space-y-[14px]"
               >
-                <div className="flex items-center justify-between text-xs font-bold text-[#C45A1A]">
+                <div className="flex items-center justify-between text-xs font-bold text-[color:var(--k-c45a1a)]">
                   <span>Section {activeLinkNum}</span>
-                  <span className="inline-flex h-[8px] w-[8px] rounded-[37.61px] bg-[#C45A1A]" />
+                  <span className="inline-flex h-[8px] w-[8px] rounded-[37.61px] bg-[color:var(--k-c45a1a)]" />
                 </div>
 
                 <SectionMiniWireframe kind={activePreview.kind} />
 
                 <div className="space-y-[4px]">
-                  <h3 className="text-xl font-extrabold tracking-tight text-[#1F1C18]">
+                  <h3 className="text-xl font-extrabold tracking-tight text-[color:var(--k-1f1c18)]">
                     {activeLinkObj.label}
                   </h3>
-                  <p className="text-xs font-bold text-[#5B544B]">
+                  <p className="text-xs font-bold text-[color:var(--k-5b544b)]">
                     {activePreview.subtitle}
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm leading-relaxed text-[#5B544B] border-t border-[#DED5C5] pt-[11px]">
+                <p className="text-xs sm:text-sm leading-relaxed text-[color:var(--k-5b544b)] border-t border-[color:var(--k-ded5c5)] pt-[11px]">
                   {activePreview.detail}
                 </p>
 
@@ -728,7 +773,7 @@ export function RailNavigation() {
                   type="button"
                   data-cursor="JUMP"
                   onClick={() => handleSelectSection(activeLinkObj.id)}
-                  className="inline-flex items-center gap-[7px] text-xs font-bold text-[#1F1C18] underline decoration-[#C45A1A] decoration-2 underline-offset-4 hover:text-[#C45A1A] cursor-pointer"
+                  className="inline-flex items-center gap-[7px] text-xs font-bold text-[color:var(--k-1f1c18)] underline decoration-[color:var(--k-c45a1a)] decoration-2 underline-offset-4 hover:text-[color:var(--k-c45a1a)] cursor-pointer"
                 >
                   <span>Jump to {activeLinkObj.label}</span>
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -739,11 +784,11 @@ export function RailNavigation() {
 
           {/* Bottom Row */}
           <div>
-            <div className="nav-anim-rule h-px w-full bg-[#DED5C5]" />
+            <div className="nav-anim-rule h-px w-full bg-[color:var(--k-ded5c5)]" />
             <div className="nav-anim-item flex flex-wrap items-center justify-between gap-[14px] pt-[14px]">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="text-xs sm:text-sm font-semibold text-[#5B544B] motion-surface hover:text-[#C45A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+                className="text-xs sm:text-sm font-semibold text-[color:var(--k-5b544b)] motion-surface hover:text-[color:var(--k-c45a1a)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -753,7 +798,7 @@ export function RailNavigation() {
                 <button
                   type="button"
                   onClick={() => handleSelectSection("contact")}
-                  className="text-[#C45A1A] motion-surface hover:text-[#1F1C18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer"
+                  className="text-[color:var(--k-c45a1a)] motion-surface hover:text-[color:var(--k-1f1c18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
                 >
                   {HOME_CONTENT.primaryCta} →
                 </button>

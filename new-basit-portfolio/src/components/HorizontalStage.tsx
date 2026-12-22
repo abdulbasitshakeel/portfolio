@@ -538,7 +538,7 @@ export function HorizontalStage() {
   return (
     <div
       ref={stageRootRef}
-      className="min-h-screen bg-[#F7F3EA] text-[#1F1C18] lg:pl-[64px]"
+      className="min-h-screen bg-[color:var(--k-f7f3ea)] text-[color:var(--k-1f1c18)] lg:pl-[64px]"
     >
       <div data-loader-host>
         <SiteLoader />
@@ -603,7 +603,7 @@ export function HorizontalStage() {
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         onClick={() => scrollToY(0)}
-        className={`group fixed bottom-[20px] right-[20px] sm:bottom-[26px] sm:right-[28px] z-55 inline-flex items-center gap-[7px] rounded-full border border-[#C5B9A4]/60 bg-[#24211D]/95 px-[13px] py-[10px] sm:px-[16px] sm:py-[10px] text-[#FFFDF8] shadow-[0_14px_30px_-10px_rgba(31,28,24,0.38)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:border-[#C45A1A] hover:bg-[#C45A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer ${
+        className={`group fixed bottom-[20px] right-[20px] sm:bottom-[26px] sm:right-[28px] z-55 inline-flex items-center gap-[7px] rounded-full border border-[color:var(--k-c5b9a4)]/60 bg-[color:var(--kb-24211d)]/95 px-[13px] py-[10px] sm:px-[16px] sm:py-[10px] text-[color:var(--kt-fffdf8)] shadow-[0_14px_30px_-10px_rgba(31,28,24,0.38)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:border-[color:var(--k-c45a1a)] hover:bg-[color:var(--k-c45a1a)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer ${
           showBackToTop
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-[14px] pointer-events-none"
@@ -611,7 +611,7 @@ export function HorizontalStage() {
       >
         <ArrowUp
           aria-hidden="true"
-          className="h-4 w-4 text-[#D97706] transition-all duration-300 group-hover:-translate-y-[2px] group-hover:text-[#FFFDF8]"
+          className="h-4 w-4 text-[color:var(--k-d97706)] transition-all duration-300 group-hover:-translate-y-[2px] group-hover:text-[color:var(--kt-fffdf8)]"
         />
         <span className="hidden sm:inline text-xs font-bold tracking-wide">
           Back to top

@@ -182,16 +182,16 @@ export function SiteLoader() {
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
-      className="loader-iris-mask fixed inset-0 z-120 flex flex-col justify-between overflow-hidden bg-[#F7F3EA] cream-grid p-[16px] sm:p-[32px] lg:p-[48px] select-none pointer-events-auto"
+      className="loader-iris-mask fixed inset-0 z-120 flex flex-col justify-between overflow-hidden bg-[color:var(--k-f7f3ea)] cream-grid p-[16px] sm:p-[32px] lg:p-[48px] select-none pointer-events-auto"
     >
       {/* Top Row: Top-Left + Top-Right Corners */}
       <div className="relative z-10 flex items-start justify-between gap-[12px] sm:gap-[16px]">
         <div className="loader-corner opacity-0 text-left space-y-[3px] sm:space-y-[4px]">
-          <div className="flex items-center gap-[7px] sm:gap-[8px] text-xs sm:text-sm lg:text-[15px] font-extrabold tracking-[0.03em] text-[#C45A1A]">
-            <span className="h-[6px] w-[6px] sm:h-[7px] sm:w-[7px] shrink-0 rounded-[37.61px] bg-[#C45A1A] animate-pulse" />
+          <div className="flex items-center gap-[7px] sm:gap-[8px] text-xs sm:text-sm lg:text-[15px] font-extrabold tracking-[0.03em] text-[color:var(--k-c45a1a)]">
+            <span className="h-[6px] w-[6px] sm:h-[7px] sm:w-[7px] shrink-0 rounded-[37.61px] bg-[color:var(--k-c45a1a)] animate-pulse" />
             <span>Creative Developer</span>
           </div>
-          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[#5B544B]/80">
+          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[color:var(--k-5b544b)]/80">
             Think · Design · Build
           </div>
         </div>
@@ -199,11 +199,11 @@ export function SiteLoader() {
         <div className="loader-corner opacity-0 text-right space-y-[3px] sm:space-y-[4px]">
           <div
             suppressHydrationWarning
-            className="text-xs sm:text-sm lg:text-[15px] font-extrabold text-[#1F1C18] tabular-nums"
+            className="text-xs sm:text-sm lg:text-[15px] font-extrabold text-[color:var(--k-1f1c18)] tabular-nums"
           >
             Portfolio / {currentYear}
           </div>
-          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[#5B544B]/80">
+          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[color:var(--k-5b544b)]/80">
             A Collection Of Ideas
           </div>
         </div>
@@ -212,19 +212,19 @@ export function SiteLoader() {
       {/* Subtle Mid-Left & Mid-Right Editorial Framing Hairlines (Tablet/Desktop) */}
       <div
         aria-hidden="true"
-        className="loader-corner opacity-0 pointer-events-none hidden md:flex absolute left-[28px] lg:left-[48px] top-1/2 -translate-y-1/2 items-center gap-[8px] text-[11px] lg:text-xs font-semibold text-[#5B544B]/70"
+        className="loader-corner opacity-0 pointer-events-none hidden md:flex absolute left-[28px] lg:left-[48px] top-1/2 -translate-y-1/2 items-center gap-[8px] text-[11px] lg:text-xs font-semibold text-[color:var(--k-5b544b)]/70"
       >
-        <span className="h-px w-[20px] bg-[#C5B9A4]" />
+        <span className="h-px w-[20px] bg-[color:var(--k-c5b9a4)]" />
         <span className="tabular-nums">01</span>
       </div>
       <div
         aria-hidden="true"
-        className="loader-corner opacity-0 pointer-events-none hidden md:flex absolute right-[28px] lg:right-[48px] top-1/2 -translate-y-1/2 items-center gap-[8px] text-[11px] lg:text-xs font-semibold text-[#5B544B]/70"
+        className="loader-corner opacity-0 pointer-events-none hidden md:flex absolute right-[28px] lg:right-[48px] top-1/2 -translate-y-1/2 items-center gap-[8px] text-[11px] lg:text-xs font-semibold text-[color:var(--k-5b544b)]/70"
       >
         <span className="tabular-nums">
           {String(NAV_LINKS.length).padStart(2, "0")}
         </span>
-        <span className="h-px w-[20px] bg-[#C5B9A4]" />
+        <span className="h-px w-[20px] bg-[color:var(--k-c5b9a4)]" />
       </div>
 
       {/* Centerpiece: 3D Stacked Architectural Cream Cards + Escapement Iris Aperture */}
@@ -237,19 +237,19 @@ export function SiteLoader() {
           <div
             ref={cardBack2Ref}
             aria-hidden="true"
-            className="absolute inset-0 rounded-[14px] border border-[#C5B9A4] bg-[#EFE8DA] shadow-[0_14px_34px_-16px_rgba(31,28,24,0.12)]"
+            className="absolute inset-0 rounded-[14px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-efe8da)] shadow-[0_14px_34px_-16px_rgba(31,28,24,0.12)]"
           />
 
           {/* Back Layered Card 1 */}
           <div
             ref={cardBack1Ref}
             aria-hidden="true"
-            className="absolute inset-0 rounded-[14px] border border-[#DED5C5] bg-[#F7F3EA] shadow-[0_18px_40px_-18px_rgba(31,28,24,0.14)]"
+            className="absolute inset-0 rounded-[14px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] shadow-[0_18px_40px_-18px_rgba(31,28,24,0.14)]"
           />
 
           {/* Front Precision Aperture Card */}
-          <div className="relative z-10 flex h-full w-full flex-col items-center justify-between rounded-[14px] border border-[#C5B9A4] bg-[#FFFDF8] p-[21px] shadow-[0_28px_64px_-22px_rgba(31,28,24,0.2)]">
-            <div className="w-full flex items-center justify-between text-[11px] font-bold tracking-wider text-[#C45A1A]">
+          <div className="relative z-10 flex h-full w-full flex-col items-center justify-between rounded-[14px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] p-[21px] shadow-[0_28px_64px_-22px_rgba(31,28,24,0.2)]">
+            <div className="w-full flex items-center justify-between text-[11px] font-bold tracking-wider text-[color:var(--k-c45a1a)]">
               <span>DEVELOPER</span>
               <span>PORTFOLIO</span>
             </div>
@@ -266,7 +266,7 @@ export function SiteLoader() {
                   cy="70"
                   r="62"
                   fill="none"
-                  stroke="#EFE8DA"
+                  style={{ stroke: "var(--k-efe8da)" }}
                   strokeWidth="1.5"
                 />
                 <circle
@@ -274,7 +274,7 @@ export function SiteLoader() {
                   cy="70"
                   r="52"
                   fill="none"
-                  stroke="#DED5C5"
+                  style={{ stroke: "var(--k-ded5c5)" }}
                   strokeWidth="2"
                   strokeDasharray="3 5"
                 />
@@ -284,12 +284,12 @@ export function SiteLoader() {
                   cy="70"
                   r="52"
                   fill="none"
-                  stroke="#C45A1A"
+                  style={{ stroke: "var(--k-c45a1a)" }}
                   strokeWidth="3.2"
                   strokeLinecap="round"
                   transform="rotate(-90 70 70)"
                 />
-                <g ref={bladesRef} stroke="#C5B9A4" strokeWidth="1.2">
+                <g ref={bladesRef} style={{ stroke: "var(--k-c5b9a4)" }} strokeWidth="1.2">
                   <line x1="70" y1="6" x2="70" y2="16" />
                   <line x1="70" y1="124" x2="70" y2="134" />
                   <line x1="6" y1="70" x2="16" y2="70" />
@@ -301,22 +301,22 @@ export function SiteLoader() {
                 <div className="flex items-baseline">
                   <span
                     ref={counterMainRef}
-                    className="text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[#1F1C18] tabular-nums"
+                    className="text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[color:var(--k-1f1c18)] tabular-nums"
                   >
                     00
                   </span>
-                  <span className="ml-[2px] text-sm font-extrabold text-[#C45A1A]">
+                  <span className="ml-[2px] text-sm font-extrabold text-[color:var(--k-c45a1a)]">
                     %
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="w-full border-t border-[#EFE8DA] pt-[11px] flex items-center justify-between text-[11px] font-semibold">
-              <span className="text-[#1F1C18]">{SITE_CONFIG.name}</span>
+            <div className="w-full border-t border-[color:var(--k-efe8da)] pt-[11px] flex items-center justify-between text-[11px] font-semibold">
+              <span className="text-[color:var(--k-1f1c18)]">{SITE_CONFIG.name}</span>
               <span
                 suppressHydrationWarning
-                className="text-[#5B544B] tabular-nums"
+                className="text-[color:var(--k-5b544b)] tabular-nums"
               >
                 {currentYear}
               </span>
@@ -328,19 +328,19 @@ export function SiteLoader() {
       {/* Bottom Row: Bottom-Left + Bottom-Right Corners */}
       <div className="relative z-10 flex items-end justify-between gap-[12px] sm:gap-[16px]">
         <div className="loader-corner opacity-0 text-left space-y-[3px] sm:space-y-[4px]">
-          <div className="text-xs sm:text-sm lg:text-[15px] font-bold text-[#1F1C18]">
+          <div className="text-xs sm:text-sm lg:text-[15px] font-bold text-[color:var(--k-1f1c18)]">
             Working World Wide
           </div>
-          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[#5B544B]/80">
+          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[color:var(--k-5b544b)]/80">
             Turning Ideas Into Reality
           </div>
         </div>
 
         <div className="loader-corner opacity-0 text-right space-y-[3px] sm:space-y-[4px]">
-          <div className="text-xs sm:text-sm lg:text-[15px] font-extrabold text-[#C45A1A]">
+          <div className="text-xs sm:text-sm lg:text-[15px] font-extrabold text-[color:var(--k-c45a1a)]">
             Let&apos;s Create Something
           </div>
-          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[#5B544B]/80">
+          <div className="text-[11px] sm:text-xs lg:text-[13px] font-medium text-[color:var(--k-5b544b)]/80">
             Clean · Fast · Interactive
           </div>
         </div>

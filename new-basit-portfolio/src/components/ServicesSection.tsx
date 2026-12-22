@@ -44,25 +44,25 @@ export function ServicesSection() {
       id="services"
       data-section="services"
       aria-labelledby="services-heading"
-      className="h-panel overflow-x-hidden w-full lg:min-h-[100dvh] flex flex-col border-b border-[#DED5C5] bg-[#EFE8DA] text-[#1F1C18] px-[16px] py-[44px] sm:px-[32px] sm:py-[56px] lg:px-[40px] lg:py-[44px] xl:px-[56px] xl:py-[54px]"
+      className="h-panel overflow-x-hidden w-full lg:min-h-[100dvh] flex flex-col border-b border-[color:var(--k-ded5c5)] bg-[color:var(--k-efe8da)] text-[color:var(--k-1f1c18)] px-[16px] py-[44px] sm:px-[32px] sm:py-[56px] lg:px-[40px] lg:py-[44px] xl:px-[56px] xl:py-[54px]"
     >
       <div className="w-full max-w-[1320px] mx-auto my-auto flex flex-col gap-[16px] xl:gap-[20px]">
         {/* 1. Top Header Bar: Left (Chapter II + Heading + Narrower Copy) <-> Right (08 Core Capabilities Card + Button Below) */}
         <div
           data-h-reveal
-          className="grid grid-cols-1 lg:grid-cols-12 gap-[18px] lg:gap-[28px] items-start border-b border-[#DED5C5] pb-[16px] xl:pb-[18px]"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-[18px] lg:gap-[28px] items-start border-b border-[color:var(--k-ded5c5)] pb-[16px] xl:pb-[18px]"
         >
           <div className="lg:col-span-6 space-y-[8px]">
             <div>
               <h2
                 id="services-heading"
-                className="mt-[4px] text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-[-0.03em] text-[#1F1C18]"
+                className="mt-[4px] text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-[-0.03em] text-[color:var(--k-1f1c18)]"
               >
                 My Services
               </h2>
             </div>
 
-            <p className="max-w-[480px] text-xs sm:text-sm lg:text-[14.5px] leading-[1.6] text-[#5B544B]">
+            <p className="max-w-[480px] text-xs sm:text-sm lg:text-[14.5px] leading-[1.6] text-[color:var(--k-5b544b)]">
               End-to-end frontend solutions built for clarity, speed, and
               lasting reliability — turning design systems and product goals
               into scalable web applications.
@@ -70,14 +70,14 @@ export function ServicesSection() {
           </div>
 
           <div className="lg:col-span-6 flex flex-col items-start lg:items-end gap-[12px]">
-            <div className="w-full lg:max-w-[460px] rounded-[12px] border border-[#DED5C5] bg-[#FFFDF8] px-[14px] py-[11px] space-y-[5px]">
+            <div className="w-full lg:max-w-[460px] rounded-[12px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] px-[14px] py-[11px] space-y-[5px]">
               <div className="flex items-center justify-between gap-[10px] text-xs font-bold">
-                <span className="text-[#C45A1A] tabular-nums">
+                <span className="text-[color:var(--k-c45a1a)] tabular-nums">
                   {String(MY_SERVICES.length).padStart(2, "0")} Core Capabilities
                 </span>
-                <span className="text-[#1F1C18]">Production Ready</span>
+                <span className="text-[color:var(--k-1f1c18)]">Production Ready</span>
               </div>
-              <p className="text-xs leading-[1.45] text-[#5B544B]">
+              <p className="text-xs leading-[1.45] text-[color:var(--k-5b544b)]">
                 Clean component architecture, strict responsiveness from 320px
                 to 4K, and ongoing post-launch care.
               </p>
@@ -94,7 +94,7 @@ export function ServicesSection() {
               <span>Start a project</span>
               <ArrowRight
                 aria-hidden="true"
-                className="h-4 w-4 text-[#C45A1A] motion-surface group-hover:translate-x-1 group-hover:text-[#F7F3EA]"
+                className="h-4 w-4 text-[color:var(--k-c45a1a)] motion-surface group-hover:translate-x-1 group-hover:text-[color:var(--kt-f7f3ea)]"
               />
             </ActionButton>
           </div>
@@ -116,44 +116,44 @@ export function ServicesSection() {
                 key={service.id}
                 data-v-card
                 onMouseMove={handleSpotlight}
-                className="cream-spotlight group relative overflow-hidden rounded-[14px] border border-[#DED5C5] bg-[#FFFDF8] p-[14px] xl:p-[16px] flex flex-col justify-between gap-[10px] motion-surface hover:border-[#C45A1A] hover:shadow-[0_20px_40px_-20px_rgba(196,90,26,0.22)]"
+                className="cream-spotlight group relative overflow-hidden rounded-[14px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] p-[14px] xl:p-[16px] flex flex-col justify-between gap-[10px] motion-surface hover:border-[color:var(--k-c45a1a)] hover:shadow-[0_20px_40px_-20px_rgba(196,90,26,0.22)]"
               >
                 {/* Top Hover Accent Bar */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.28] bg-gradient-to-r from-[#C45A1A] via-[#D97706] to-[#C45A1A]/40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.28] bg-gradient-to-r from-[color:var(--k-c45a1a)] via-[color:var(--k-d97706)] to-[color:var(--k-c45a1a)]/40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
                 />
 
                 {/* Subtle Index Watermark */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-[12px] bottom-[30px] text-[34px] xl:text-[38px] font-extrabold leading-none tracking-tighter text-[#EFE8DA]/80 transition-colors duration-300 group-hover:text-[#C45A1A]/12 select-none"
+                  className="pointer-events-none absolute right-[12px] bottom-[30px] text-[34px] xl:text-[38px] font-extrabold leading-none tracking-tighter text-[color:var(--k-efe8da)]/80 transition-colors duration-300 group-hover:text-[color:var(--k-c45a1a)]/12 select-none"
                 >
                   {service.code}
                 </span>
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-[8px]">
-                    <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[8px] bg-[#24211D] text-[#D97706] transition-colors duration-300 group-hover:bg-[#C45A1A] group-hover:text-[#FFFDF8]">
+                    <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[8px] bg-[color:var(--kb-24211d)] text-[color:var(--k-d97706)] transition-colors duration-300 group-hover:bg-[color:var(--k-c45a1a)] group-hover:text-[color:var(--kt-fffdf8)]">
                       <Icon aria-hidden="true" className="h-3.5 w-3.5" />
                     </span>
-                    <span className="text-[10.5px] xl:text-[11px] font-bold tracking-[0.05em] text-[#C45A1A] tabular-nums">
+                    <span className="text-[10.5px] xl:text-[11px] font-bold tracking-[0.05em] text-[color:var(--k-c45a1a)] tabular-nums">
                       {service.code} · {service.category}
                     </span>
                   </div>
 
-                  <h3 className="mt-[10px] text-sm xl:text-[15px] font-extrabold tracking-[-0.015em] text-[#1F1C18]">
+                  <h3 className="mt-[10px] text-sm xl:text-[15px] font-extrabold tracking-[-0.015em] text-[color:var(--k-1f1c18)]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-[5px] text-xs xl:text-[12.5px] leading-[1.5] text-[#5B544B]">
+                  <p className="mt-[5px] text-xs xl:text-[12.5px] leading-[1.5] text-[color:var(--k-5b544b)]">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-[8px] border-t border-[#EFE8DA] flex items-center justify-between text-[10.5px] xl:text-[11px] font-bold">
-                  <span className="text-[#5B544B]">Focus</span>
-                  <span className="text-[#1F1C18] group-hover:text-[#C45A1A] transition-colors duration-200">
+                <div className="relative z-10 pt-[8px] border-t border-[color:var(--k-efe8da)] flex items-center justify-between text-[10.5px] xl:text-[11px] font-bold">
+                  <span className="text-[color:var(--k-5b544b)]">Focus</span>
+                  <span className="text-[color:var(--k-1f1c18)] group-hover:text-[color:var(--k-c45a1a)] transition-colors duration-200">
                     {service.highlight}
                   </span>
                 </div>

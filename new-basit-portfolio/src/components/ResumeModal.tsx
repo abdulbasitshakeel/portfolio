@@ -69,19 +69,19 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       data-lenis-prevent
-      className="resume-print-root fixed inset-0 z-130 flex items-center justify-center bg-[#1F1C18]/55 backdrop-blur-md p-[12px] sm:p-[24px] overflow-hidden"
+      className="resume-print-root fixed inset-0 z-130 flex items-center justify-center bg-[color:var(--kb-1f1c18)]/55 backdrop-blur-md p-[12px] sm:p-[24px] overflow-hidden"
       onClick={onClose}
     >
       <div
         ref={sheetRef}
         onClick={(e) => e.stopPropagation()}
-        className="resume-print-sheet relative flex flex-col w-full max-w-4xl max-h-[88dvh] overflow-hidden rounded-[18px] border border-[#C5B9A4] bg-[#FFFDF8] text-[#1F1C18] shadow-[0_32px_80px_-24px_rgba(31,28,24,0.35)]"
+        className="resume-print-sheet relative flex flex-col w-full max-w-4xl max-h-[88dvh] overflow-hidden rounded-[18px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] text-[color:var(--k-1f1c18)] shadow-[0_32px_80px_-24px_rgba(31,28,24,0.35)]"
       >
         {/* Fixed Action Header */}
-        <div className="print:hidden shrink-0 flex flex-wrap items-center justify-between gap-[10px] border-b border-[#DED5C5] bg-[#F7F3EA] px-[18px] py-[14px] sm:px-[28px]">
+        <div className="print:hidden shrink-0 flex flex-wrap items-center justify-between gap-[10px] border-b border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)] px-[18px] py-[14px] sm:px-[28px]">
           <div className="flex items-center gap-[8px]">
-            <span className="h-[7px] w-[7px] rounded-[37.61px] bg-[#C45A1A]" />
-            <span className="text-xs sm:text-sm font-extrabold text-[#1F1C18]">
+            <span className="h-[7px] w-[7px] rounded-[37.61px] bg-[color:var(--k-c45a1a)]" />
+            <span className="text-xs sm:text-sm font-extrabold text-[color:var(--k-1f1c18)]">
               Resume Overview
             </span>
           </div>
@@ -91,7 +91,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               href={SITE_CONFIG.resumeUrl}
               download={SITE_CONFIG.resumeUrl.split("/").pop() || "Resume.pdf"}
               data-cursor="CV"
-              className="inline-flex items-center gap-[7px] rounded-[37.61px] bg-[#C45A1A] px-[14px] py-[8px] text-xs font-extrabold text-[#FFFDF8] transition-colors hover:bg-[#1F1C18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+              className="inline-flex items-center gap-[7px] rounded-[37.61px] bg-[color:var(--k-c45a1a)] px-[14px] py-[8px] text-xs font-extrabold text-[color:var(--kt-fffdf8)] transition-colors hover:bg-[color:var(--kb-1f1c18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
             >
               <Download aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Download CV (PDF)</span>
@@ -101,7 +101,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               href={SITE_CONFIG.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-[6px] rounded-[37.61px] border border-[#C5B9A4] bg-[#FFFDF8] px-[14px] py-[8px] text-xs font-bold text-[#1F1C18] transition-colors hover:border-[#1F1C18] hover:bg-[#1F1C18] hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A]"
+              className="inline-flex items-center gap-[6px] rounded-[37.61px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] px-[14px] py-[8px] text-xs font-bold text-[color:var(--k-1f1c18)] transition-colors hover:border-[color:var(--k-1f1c18)] hover:bg-[color:var(--kb-1f1c18)] hover:text-[color:var(--kt-fffdf8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)]"
             >
               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Open PDF</span>
@@ -112,7 +112,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close resume preview"
-              className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[37.61px] border border-[#C5B9A4] bg-[#FFFDF8] text-[#1F1C18] transition-colors hover:border-[#C45A1A] hover:text-[#C45A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C45A1A] cursor-pointer"
+              className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[37.61px] border border-[color:var(--k-c5b9a4)] bg-[color:var(--k-fffdf8)] text-[color:var(--k-1f1c18)] transition-colors hover:border-[color:var(--k-c45a1a)] hover:text-[color:var(--k-c45a1a)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--k-c45a1a)] cursor-pointer"
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -125,28 +125,28 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin p-[20px] sm:p-[32px] lg:p-[38px] space-y-[26px]"
         >
           {/* Header Identity */}
-          <header className="border-b border-[#DED5C5] pb-[20px] flex flex-col gap-[14px] sm:flex-row sm:items-end sm:justify-between">
+          <header className="border-b border-[color:var(--k-ded5c5)] pb-[20px] flex flex-col gap-[14px] sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2
                 id="resume-modal-title"
-                className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#1F1C18]"
+                className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[color:var(--k-1f1c18)]"
               >
                 {SITE_CONFIG.name}
               </h2>
-              <p className="mt-[4px] text-sm sm:text-base font-bold text-[#C45A1A]">
+              <p className="mt-[4px] text-sm sm:text-base font-bold text-[color:var(--k-c45a1a)]">
                 {HOME_CONTENT.headlineRole}
               </p>
             </div>
 
-            <div className="space-y-[4px] text-xs sm:text-sm font-medium text-[#5B544B] sm:text-right">
+            <div className="space-y-[4px] text-xs sm:text-sm font-medium text-[color:var(--k-5b544b)] sm:text-right">
               <div className="inline-flex items-center gap-[6px] sm:justify-end">
-                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#C45A1A]" />
+                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[color:var(--k-c45a1a)]" />
                 <span>{CONTACT_INFO.location}</span>
               </div>
               <div>
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="font-bold text-[#1F1C18] underline decoration-[#C45A1A]/70 underline-offset-2"
+                  className="font-bold text-[color:var(--k-1f1c18)] underline decoration-[color:var(--k-c45a1a)]/70 underline-offset-2"
                 >
                   {CONTACT_INFO.email}
                 </a>
@@ -158,11 +158,11 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <section aria-labelledby="cv-summary" className="space-y-[8px]">
             <h3
               id="cv-summary"
-              className="text-xs font-extrabold tracking-[0.06em] text-[#C45A1A]"
+              className="text-xs font-extrabold tracking-[0.06em] text-[color:var(--k-c45a1a)]"
             >
               PROFILE SUMMARY
             </h3>
-            <p className="text-sm leading-[1.6] text-[#5B544B]">
+            <p className="text-sm leading-[1.6] text-[color:var(--k-5b544b)]">
               {ABOUT_STORY.summary}
             </p>
           </section>
@@ -171,7 +171,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <section aria-labelledby="cv-experience" className="space-y-[14px]">
             <h3
               id="cv-experience"
-              className="text-xs font-extrabold tracking-[0.06em] text-[#C45A1A]"
+              className="text-xs font-extrabold tracking-[0.06em] text-[color:var(--k-c45a1a)]"
             >
               EXPERIENCE
             </h3>
@@ -179,27 +179,27 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               {JOURNEY_DATA.experience.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-[12px] border border-[#DED5C5] bg-[#F7F3EA]/65 p-[14px] sm:p-[16px]"
+                  className="rounded-[12px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)]/65 p-[14px] sm:p-[16px]"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
                     <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-[#1F1C18]">
+                      <h4 className="text-sm sm:text-base font-extrabold text-[color:var(--k-1f1c18)]">
                         {item.title} — {item.organization}
                       </h4>
                       {item.location ? (
-                        <p className="text-xs font-semibold text-[#5B544B]">
+                        <p className="text-xs font-semibold text-[color:var(--k-5b544b)]">
                           {item.location}
                         </p>
                       ) : null}
                     </div>
                     {item.period ? (
-                      <span className="text-xs font-bold text-[#C45A1A] tabular-nums">
+                      <span className="text-xs font-bold text-[color:var(--k-c45a1a)] tabular-nums">
                         {item.period}
                       </span>
                     ) : null}
                   </div>
                   {item.paragraphs ? (
-                    <ul className="mt-[8px] list-disc pl-[18px] space-y-[4px] text-xs text-[#1F1C18]">
+                    <ul className="mt-[8px] list-disc pl-[18px] space-y-[4px] text-xs text-[color:var(--k-1f1c18)]">
                       {item.paragraphs.map((line, idx) => (
                         <li key={idx}>{line}</li>
                       ))}
@@ -215,7 +215,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <section aria-labelledby="cv-projects" className="space-y-[10px]">
               <h3
                 id="cv-projects"
-                className="text-xs font-extrabold tracking-[0.06em] text-[#C45A1A]"
+                className="text-xs font-extrabold tracking-[0.06em] text-[color:var(--k-c45a1a)]"
               >
                 FEATURED PROJECTS
               </h3>
@@ -223,17 +223,17 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 {FEATURED_PROJECTS.map((proj) => (
                   <div
                     key={proj.id}
-                    className="rounded-[10px] border border-[#DED5C5] bg-[#F7F3EA]/50 px-[12px] py-[9px]"
+                    className="rounded-[10px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-f7f3ea)]/50 px-[12px] py-[9px]"
                   >
                     <div className="flex items-center justify-between gap-[8px]">
-                      <span className="text-xs sm:text-sm font-extrabold text-[#1F1C18]">
+                      <span className="text-xs sm:text-sm font-extrabold text-[color:var(--k-1f1c18)]">
                         {proj.title}
                       </span>
-                      <span className="text-[11px] font-bold text-[#C45A1A]">
+                      <span className="text-[11px] font-bold text-[color:var(--k-c45a1a)]">
                         {proj.category}
                       </span>
                     </div>
-                    <p className="mt-[2px] text-xs text-[#5B544B]">
+                    <p className="mt-[2px] text-xs text-[color:var(--k-5b544b)]">
                       {proj.summary}
                     </p>
                   </div>

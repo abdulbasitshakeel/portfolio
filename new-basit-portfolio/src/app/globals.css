@@ -15,6 +15,43 @@
   --border-strong: #C5B9A4;
   --color-error: #DC2626;
 
+  /* Themeable palette tokens used by component classes (bg-[color:var(--k-…)]).
+     Light values are the original hex colors, so the light theme is unchanged. */
+  --k-f7f3ea: #F7F3EA;
+  --k-efe8da: #EFE8DA;
+  --k-fffdf8: #FFFDF8;
+  --k-ded5c5: #DED5C5;
+  --k-c5b9a4: #C5B9A4;
+  --k-b6a993: #B6A993;
+  --k-938777: #938777;
+  --k-7a6f61: #7A6F61;
+  --k-5b544b: #5B544B;
+  --k-35302a: #35302A;
+  --k-24211d: #24211D;
+  --k-1f1c18: #1F1C18;
+  --k-c45a1a: #C45A1A;
+  --k-b34d12: #B34D12;
+  --k-9a400d: #9A400D;
+  --k-d97706: #D97706;
+  --k-dc2626: #DC2626;
+  --k-fef2f2: #FEF2F2;
+  --k-fecaca: #FECACA;
+
+  /* Role tokens. Dark fills (chips, hover fills, dark gradient stops) and light
+     ink (text on accent / dark fills) keep their role in dark mode instead of
+     being mirrored. Light values = the original hex colors. */
+  --kb-1f1c18: #1F1C18;
+  --kb-24211d: #24211D;
+  --kb-35302a: #35302A;
+  --kt-fffdf8: #FFFDF8;
+  --kt-f7f3ea: #F7F3EA;
+  --kt-efe8da: #EFE8DA;
+
+  --grid-line: rgba(31, 28, 24, 0.055);
+  --grid-line-inverse: rgba(247, 243, 234, 0.055);
+
+  color-scheme: light;
+
   /* Exact Spacing Scale */
   --space-1: 7px;
   --space-2: 11px;
@@ -31,6 +68,106 @@
     border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme: soft warm charcoal (not pitch black). Surfaces and body ink are
+   mirrored; dark fills stay dark (lifted) and light ink stays white via role tokens. */
+:root[data-theme="dark"] {
+  --k-f7f3ea: #262420;
+  --k-efe8da: #37332E;
+  --k-fffdf8: #302D28;
+  --k-ded5c5: #48433C;
+  --k-c5b9a4: #605850;
+  --k-b6a993: #8A8074;
+  --k-938777: #7A7166;
+  --k-7a6f61: #9A9083;
+  --k-5b544b: #D2CABE;
+  --k-35302a: #E8E2D8;
+  --k-24211d: #F5F1EA;
+  --k-1f1c18: #FFFFFF;
+  --k-c45a1a: #DE7234;
+  --k-b34d12: #CC6324;
+  --k-9a400d: #F2A066;
+  --k-d97706: #F5A524;
+  --k-dc2626: #F87171;
+  --k-fef2f2: #3B2321;
+  --k-fecaca: #6E342E;
+
+  --kb-1f1c18: #45403A;
+  --kb-24211d: #413C36;
+  --kb-35302a: #4D4740;
+  --kt-fffdf8: #FFFFFF;
+  --kt-f7f3ea: #FBF8F3;
+  --kt-efe8da: #EEE8DF;
+
+  --bg-cream: #262420;
+  --bg-cream-soft: #37332E;
+  --surface-ivory: #302D28;
+  --ink-espresso: #FFFFFF;
+  --ink-muted: #D2CABE;
+  --espresso-dark: #F5F1EA;
+  --espresso-tint: #E8E2D8;
+  --accent-amber: #DE7234;
+  --accent-gold: #F5A524;
+  --border-warm: #48433C;
+  --border-strong: #605850;
+  --color-error: #F87171;
+
+  --grid-line: rgba(255, 250, 242, 0.055);
+  --grid-line-inverse: rgba(255, 250, 242, 0.055);
+
+  color-scheme: dark;
+}
+
+/* Theme switch: circular reveal of the new theme (View Transitions API, driven
+   from src/hooks/useTheme.ts). The old page stays put underneath. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* While the theme swaps, freeze per-element transitions so the reveal is the only
+   animation running (prevents the stutter of hundreds of color transitions).
+   The toggle itself keeps its knob slide. */
+html.theme-switching,
+html.theme-switching *:not(.theme-anim, .theme-anim *),
+html.theme-switching *:not(.theme-anim, .theme-anim *)::before,
+html.theme-switching *:not(.theme-anim, .theme-anim *)::after {
+  transition: none !important;
+}
+
+/* Desktop viewport-height tiers (used by the side rail) */
+@custom-variant h-short (@media (min-width: 1024px) and (max-height: 700px));
+@custom-variant h-tall (@media (min-width: 1024px) and (min-height: 880px));
+@custom-variant h-xtall (@media (min-width: 1024px) and (min-height: 1150px));
+
+/* Desktop proportional fit: every section's content keeps the same composition it
+   has on a ~1440x720 laptop viewport, scaled up on large screens and down on short
+   ones. --fit is computed in src/lib/viewportFit.ts (1 on mobile/tablet).
+   Section boxes themselves are not zoomed, so horizontal track widths stay exact;
+   decorative aria-hidden layers are left unscaled. */
+@media (min-width: 1024px) {
+  [data-section] > :not([aria-hidden="true"]) {
+    zoom: var(--fit, 1);
+  }
+}
+
+/* Hide a section's own scrollbar while keeping it scrollable as a safety net */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @theme inline {
@@ -103,20 +240,20 @@ body {
 .cream-grid {
   background-size: 42px 42px;
   background-image: linear-gradient(to right,
-      rgba(31, 28, 24, 0.055) 1px,
+      var(--grid-line) 1px,
       transparent 1px),
     linear-gradient(to bottom,
-      rgba(31, 28, 24, 0.055) 1px,
+      var(--grid-line) 1px,
       transparent 1px);
 }
 
 .espresso-grid {
   background-size: 42px 42px;
   background-image: linear-gradient(to right,
-      rgba(247, 243, 234, 0.055) 1px,
+      var(--grid-line-inverse) 1px,
       transparent 1px),
     linear-gradient(to bottom,
-      rgba(247, 243, 234, 0.055) 1px,
+      var(--grid-line-inverse) 1px,
       transparent 1px);
 }
 

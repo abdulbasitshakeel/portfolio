@@ -121,14 +121,11 @@ function animateTheme(next: Theme, origin?: { x: number; y: number }) {
 
 function resolveInitialTheme(): Theme {
   try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
+    if (window.localStorage.getItem(THEME_STORAGE_KEY) === "dark") return "dark";
   } catch {
     /* ignore */
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "light"; // default for first-time visitors, regardless of OS setting
 }
 
 export function useTheme() {

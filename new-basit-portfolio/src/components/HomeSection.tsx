@@ -542,11 +542,11 @@ export function HomeSection() {
         </p>
 
         <div className="rounded-[16px] border border-[color:var(--k-ded5c5)] bg-[color:var(--k-fffdf8)] shadow-[0_16px_34px_-20px_rgba(31,28,24,0.13)] px-[14px] py-[12px] sm:px-[20px] sm:py-[14px] lg:px-[22px] lg:py-[15px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_auto] lg:items-center lg:gap-[16px]">
-          <div className="hero-meta-item text-[color:var(--k-1f1c18)]">
+          <div className="hero-meta-item text-center lg:text-left text-[color:var(--k-1f1c18)]">
             <div className="text-[11px] font-bold tracking-[0.08em] text-[color:var(--k-5b544b)]">
               BASED IN {SITE_CONFIG.location.toUpperCase()}
             </div>
-            <div className="mt-[4px] flex flex-wrap items-center gap-x-[8px] text-xs sm:text-[13px] lg:text-sm font-bold">
+            <div className="mt-[4px] flex flex-wrap items-center justify-center lg:justify-start gap-x-[8px] text-xs sm:text-[13px] lg:text-sm font-bold">
               <span>Available</span>
               <span className="text-[color:var(--k-c5b9a4)]" aria-hidden="true">
                 |
@@ -555,11 +555,11 @@ export function HomeSection() {
             </div>
           </div>
 
-          <div className="hero-meta-item text-[color:var(--k-1f1c18)] border-t border-[color:var(--k-ded5c5)]/75 pt-[10px] sm:border-t-0 sm:pt-0 sm:border-l sm:pl-[16px] lg:pl-[20px]">
+          <div className="hero-meta-item text-center lg:text-left text-[color:var(--k-1f1c18)] border-t border-[color:var(--k-ded5c5)]/75 pt-[10px] sm:border-t-0 sm:pt-0 sm:border-l sm:pl-[16px] lg:pl-[20px]">
             <div className="text-[11px] font-bold tracking-[0.08em] text-[color:var(--k-5b544b)]">
               DIGITAL EXPERIENCES
             </div>
-            <div className="mt-[4px] flex flex-wrap items-center gap-x-[8px] text-xs sm:text-[13px] lg:text-sm font-bold">
+            <div className="mt-[4px] flex flex-wrap items-center justify-center lg:justify-start gap-x-[8px] text-xs sm:text-[13px] lg:text-sm font-bold">
               <span>Focusing</span>
               <span className="text-[color:var(--k-c5b9a4)]" aria-hidden="true">
                 |
